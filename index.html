@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>मेरी जमीन | भूमि रिकॉर्ड</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, "Noto Sans Devanagari", sans-serif;
+    background: #f3f6f4;
+    color: #26352c;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Header */
+
+.header {
+    background: linear-gradient(135deg, #14532d, #23834c);
+    padding: 30px 20px;
+    border-radius: 16px;
+    color: white;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 15px #14532d25;
+}
+
+.header h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 14px;
+    opacity: .9;
+}
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 17px;
+    border-radius: 12px;
+    border: 1px solid #e5e9e6;
+}
+
+.stat-card span {
+    color: #777;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #17643a;
+    margin-top: 7px;
+    font-size: 25px;
+}
+
+/* Search */
+
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d8dfda;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: #23834c;
+    box-shadow: 0 0 0 3px #23834c15;
+}
+
+/* Parent Card */
+
+.parent-card {
+    background: white;
+    border: 1px solid #e1e7e2;
+    border-radius: 13px;
+    margin-bottom: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.parent-header {
+    padding: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 10px;
+    background: #fff;
+}
+
+.parent-header:hover {
+    background: #f7faf7;
+}
+
+.parent-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #205c38;
+}
+
+.parent-count {
+    background: #e8f4eb;
+    color: #17643a;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.arrow {
+    transition: transform .2s;
+    display: inline-block;
+}
+
+.parent-card.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* Child Cards */
+
+.plots-container {
+    display: none;
+    padding: 0 15px 15px;
+}
+
+.parent-card.active .plots-container {
+    display: block;
+}
+
+.child-card {
+    background: #f6f8f6;
+    border: 1px solid #e3e9e4;
+    border-radius: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.child-title {
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    gap: 10px;
+}
+
+.child-title:hover {
+    background: #eaf3ec;
+}
+
+.plot-name {
+    flex: 1;
+}
+
+.plot-number {
+    color: #66756b;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.child-card.active .child-title {
+    color: #17643a;
+}
+
+/* Buttons */
+
+.buttons {
+    display: none;
+    gap: 10px;
+    padding: 12px;
+    border-top: 1px solid #e3e9e4;
+}
+
+.child-card.active .buttons {
+    display: flex;
+}
+
+.buttons a {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.buttons a:hover {
+    opacity: .85;
+    transform: translateY(-2px);
+}
+
+.khasra {
+    background: #2563eb;
+}
+
+.khatauni {
+    background: #16834a;
+}
+
+/* Empty */
+
+.no-result {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    color: #777;
+}
+
+.footer {
+    text-align: center;
+    padding: 25px 10px;
+    font-size: 12px;
+    color: #89938c;
+}
+
+@media(max-width: 500px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .parent-header {
+        padding: 14px;
+    }
+
+    .buttons a {
+        padding: 11px 5px;
+        font-size: 13px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+        <h1>🌾 मेरी जमीन</h1>
+        <p>अपनी सभी जमीनों के खसरा एवं खतौनी रिकॉर्ड एक ही स्थान पर देखें।</p>
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <span>कुल जमीनें</span>
+            <h2 id="totalLands">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <span>कुल गाटा नंबर</span>
+            <h2 id="totalPlots">0</h2>
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 जमीन का नाम या गाटा नंबर खोजें..."
+            oninput="renderLands()"
+        >
+    </div>
+
+    <!-- Land List -->
+
+    <div id="landContainer"></div>
+
+    <div class="no-result" id="noResult">
+        कोई जमीन नहीं मिली।
+    </div>
+
+    <div class="footer">
+        मेरी जमीन © 2026 | भूमि रिकॉर्ड प्रबंधन
+    </div>
+
+</div>
+
+<script>
+
+// =====================================
+// जमीन की जानकारी यहां ADD / EDIT करें
+// =====================================
+
+// URL का अलग-अलग आधार (Base URL)
+
+const locations = {
+
+    hurahuri:
+    "https://www.bhukhoj.in/map/194-Jaunpur/00986-Kerakat/203250-Hurahuri/",
+
+    khepatPur:
+    "https://www.bhukhoj.in/map/194-Jaunpur/00986-Kerakat/203205-Khepat%20Pur/"
+
+};
+
+
+// सभी जमीनों की सूची
+
+const lands = [
+
+    {
+        label: "घर के पीछे का खेत",
+        location: "hurahuri",
+        plots: [
+            { label: "731", number: "731" }
+        ]
+    },
+
+    {
+        label: "ढाबा पर की जमीन",
+        location: "hurahuri",
+        plots: [
+            { label: "763", number: "763" }
+        ]
+    },
+
+    {
+        label: "17 वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "619", number: "619" },
+            { label: "618", number: "618" }
+        ]
+    },
+
+    {
+        label: "घर का बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "616 सतीश मास्टर के घर का बगीचा", number: "616" },
+            { label: "620 घर के सामने का बगीचा", number: "620" },
+            { label: "617 राज के नल के सामने घर का बगीचा", number: "617" },
+            { label: "621 घर का बगीचा", number: "621" }
+        ]
+    },
+
+    {
+        label: "शंकर भगवान के मंदिर का बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "517", number: "517" },
+            { label: "519", number: "519" },
+            { label: "520", number: "520" }
+        ]
+    },
+
+    {
+        label: "कमलेश गिरी के घर के सामने वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "785", number: "785" },
+            { label: "786", number: "786" }
+        ]
+    },
+
+    {
+        label: "प्राइमरी स्कूल वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "518", number: "518" }
+        ]
+    },
+
+    {
+        label: "तलिया वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "843", number: "843" }
+        ]
+    },
+
+    {
+        label: "गांव में मोती मौर्य के घर वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "1073", number: "1073" }
+        ]
+    },
+
+    {
+        label: "गांव में पुराने घर वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "801", number: "801" },
+            { label: "1077 कोट बांस का", number: "1077" }
+        ]
+    },
+
+    {
+        label: "गांव में लोहार घर वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "411", number: "411" }
+        ]
+    },
+
+    {
+        label: "गांव में बनवासी हिरामणि घर वाला बगीचा",
+        location: "hurahuri",
+        plots: [
+            { label: "269", number: "269" }
+        ]
+    },
+
+    {
+        label: "रोड पर ढाबे के बगल वाली जमीन (स्थिति स्पष्ट नहीं)",
+        location: "hurahuri",
+        plots: [
+            { label: "547", number: "547" },
+            { label: "548", number: "548" }
+        ]
+    },
+
+    // खेपत पुर की जमीन
+
+    {
+        label: "खेपत पुर",
+        location: "khepatPur",
+        plots: [
+            { label: "14", number: "14" }
+        ]
+    }
+
+];
+
+
+// =====================================
+// WEBSITE RENDER SYSTEM
+// =====================================
+
+const container = document.getElementById("landContainer");
+
+
+// Total Count
+
+function updateStats() {
+
+    const totalPlots = lands.reduce(
+        (total, land) => total + land.plots.length, 0
+    );
+
+    document.getElementById("totalLands").textContent =
+        lands.length;
+
+    document.getElementById("totalPlots").textContent =
+        totalPlots;
+
+}
+
+
+// Render Lands
+
+function renderLands() {
+
+    container.innerHTML = "";
+
+    const searchValue =
+        document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    let visibleCount = 0;
+
+    lands.forEach((land, parentIndex) => {
+
+        const matchingPlots = land.plots.filter(plot => {
+
+            return (
+                land.label.toLowerCase().includes(searchValue) ||
+                plot.label.toLowerCase().includes(searchValue) ||
+                plot.number.toLowerCase().includes(searchValue)
+            );
+
+        });
+
+        if (
+            !land.label.toLowerCase().includes(searchValue) &&
+            matchingPlots.length === 0
+        ) {
+            return;
+        }
+
+        visibleCount++;
+
+        const parent = document.createElement("div");
+
+        parent.className = "parent-card";
+
+        // Parent Header
+
+        const header = document.createElement("div");
+
+        header.className = "parent-header";
+
+        const title = document.createElement("div");
+        title.className = "parent-title";
+        title.textContent = "🌾 " + land.label;
+
+        const count = document.createElement("span");
+        count.className = "parent-count";
+        count.textContent = land.plots.length + " गाटा";
+
+        const arrow = document.createElement("span");
+        arrow.className = "arrow";
+        arrow.textContent = "▼";
+
+        header.append(title, count, arrow);
+
+        header.onclick = () => {
+            parent.classList.toggle("active");
+        };
+
+        parent.appendChild(header);
+
+        // Child Plots
+
+        const plotsContainer = document.createElement("div");
+
+        plotsContainer.className = "plots-container";
+
+        matchingPlots.forEach((plot, childIndex) => {
+
+            const child = document.createElement("div");
+
+            child.className = "child-card";
+
+            // Child Title
+
+            const childTitle = document.createElement("div");
+
+            childTitle.className = "child-title";
+
+            const plotName = document.createElement("span");
+            plotName.className = "plot-name";
+            plotName.textContent = "गाटा संख्या " + plot.label;
+
+            const plotNumber = document.createElement("span");
+            plotNumber.className = "plot-number";
+            plotNumber.textContent = "▼";
+
+            childTitle.append(plotName, plotNumber);
+
+            childTitle.onclick = () => {
+                child.classList.toggle("active");
+            };
+
+            child.appendChild(childTitle);
+
+            // Buttons
+
+            const buttons = document.createElement("div");
+
+            buttons.className = "buttons";
+
+            const baseUrl = locations[land.location];
+
+            const khasra = document.createElement("a");
+
+            khasra.className = "khasra";
+            khasra.textContent = "खसरा देखें";
+            khasra.href = baseUrl + "plot/" +
+                encodeURIComponent(plot.number);
+
+            khasra.target = "_blank";
+            khasra.rel = "noopener noreferrer";
+
+            const khatauni = document.createElement("a");
+
+            khatauni.className = "khatauni";
+            khatauni.textContent = "खतौनी देखें";
+            khatauni.href = baseUrl + "khatauni/" +
+                encodeURIComponent(plot.number);
+
+            khatauni.target = "_blank";
+            khatauni.rel = "noopener noreferrer";
+
+            buttons.append(khasra, khatauni);
+
+            child.appendChild(buttons);
+
+            plotsContainer.appendChild(child);
+
+        });
+
+        parent.appendChild(plotsContainer);
+
+        // Search में जमीन का नाम मैच होने पर सभी गाटे दिखाएं
+        if (land.label.toLowerCase().includes(searchValue)) {
+            parent.classList.add("active");
+        }
+
+        // Search में गाटा नंबर मैच होने पर भी कार्ड खोलें
+        if (searchValue !== "") {
+            parent.classList.add("active");
+        }
+
+        container.appendChild(parent);
+
+    });
+
+    document.getElementById("noResult").style.display =
+        visibleCount === 0 ? "block" : "none";
+
+}
+
+
+// Initialize
+
+updateStats();
+renderLands();
+
+</script>
+
+</body>
+</html>
