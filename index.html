@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi" data-profile="dhananjay_ranjan">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Android WebView / APK & PWA Ready Meta Tags -->
-    <meta name="theme-color" content="#065f46">
+    <meta name="theme-color" content="#15803d" id="metaThemeColor">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,81 +12,125 @@
     <title>मेरी जमीन | भूमि रिकॉर्ड</title>
 
     <style>
-        /* =========================================
-           CSS VARIABLES & THEME TOKENS (LIGHT/DARK)
-           ========================================= */
+        /* =========================================================
+           CSS VARIABLES & DYNAMIC PROFILE / DARK MODE TOKENS
+           ========================================================= */
         :root {
-            --bg-page: #edf3ef;
+            /* Base Light Palette */
+            --bg-page: #f1f5f3;
             --bg-surface: #ffffff;
-            --bg-surface-alt: #f5f9f6;
-            --bg-header: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-            --bg-hero: linear-gradient(135deg, #065f46 0%, #059669 100%);
-            --text-primary: #0f241a;
-            --text-secondary: #435c4f;
-            --text-muted: #6c8477;
-            --border-color: #d9e6de;
-            --border-strong: #bed2c6;
+            --bg-surface-alt: #f7faf8;
+            --text-primary: #0f1f17;
+            --text-secondary: #43574d;
+            --text-muted: #6c7f75;
+            --border-color: #dce6e0;
+            --border-strong: #c2d4c9;
 
-            --emerald-50: #ecfdf5;
-            --emerald-100: #d1fae5;
-            --emerald-200: #a7f3d0;
-            --emerald-600: #059669;
-            --emerald-700: #047857;
-            --emerald-800: #065f46;
+            /* Profile 1 (Default): Emerald Green */
+            --accent-900: #14532d;
+            --accent-700: #15803d;
+            --accent-600: #16a34a;
+            --accent-100: #dcfce7;
+            --accent-50: #f0fdf4;
+            --accent-border: #86efac;
+            --accent-grad: linear-gradient(135deg, #14532d 0%, #15803d 55%, #16a34a 100%);
+            --accent-shadow: rgba(21, 128, 61, 0.22);
 
-            --indigo-50: #eef2ff;
-            --indigo-600: #4f46e5;
-            --indigo-700: #4338ca;
+            /* Fixed Brand Colors for Dual Switcher Cards */
+            --green-grad: linear-gradient(135deg, #14532d 0%, #15803d 55%, #16a34a 100%);
+            --green-soft: #f0fdf4;
+            --green-border: #86efac;
+            --green-text: #15803d;
 
-            --amber-50: #fffbeb;
-            --amber-200: #fde68a;
-            --amber-800: #92400e;
+            --blue-grad: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+            --blue-soft: #eff6ff;
+            --blue-border: #93c5fd;
+            --blue-text: #1d4ed8;
 
-            --shadow-sm: 0 2px 6px rgba(6, 78, 59, 0.06);
-            --shadow-md: 0 6px 20px rgba(6, 78, 59, 0.1);
-            --shadow-header: 0 4px 18px rgba(6, 78, 59, 0.18);
+            /* Category Badge Colors */
+            --cat-khet-bg: #fef9c3;
+            --cat-khet-text: #854d0e;
+            --cat-bagicha-bg: #dcfce7;
+            --cat-bagicha-text: #166534;
+            --cat-road-bg: #e0e7ff;
+            --cat-road-text: #3730a3;
 
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --amber-text: #92400e;
+
+            --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 8px 22px rgba(15, 23, 42, 0.09);
             --radius-sm: 10px;
             --radius-md: 14px;
             --radius-lg: 18px;
             --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* Profile 2: Royal Blue Theme Override */
+        [data-profile="rinku_santosh"] {
+            --bg-page: #f1f4f9;
+            --bg-surface-alt: #f6f9fd;
+            --border-color: #dce4f0;
+            --border-strong: #c0cfe4;
+
+            --accent-900: #1e3a8a;
+            --accent-700: #1d4ed8;
+            --accent-600: #2563eb;
+            --accent-100: #dbeafe;
+            --accent-50: #eff6ff;
+            --accent-border: #93c5fd;
+            --accent-grad: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+            --accent-shadow: rgba(29, 78, 216, 0.22);
+        }
+
+        /* Dark Mode Overrides */
         [data-theme="dark"] {
-            --bg-page: #0a120e;
-            --bg-surface: #121f19;
-            --bg-surface-alt: #182821;
-            --bg-header: linear-gradient(135deg, #03261d 0%, #064e3b 100%);
-            --bg-hero: linear-gradient(135deg, #064e3b 0%, #047857 100%);
-            --text-primary: #e7f5ee;
-            --text-secondary: #9bb8a8;
-            --text-muted: #6e8b7b;
-            --border-color: #20352b;
-            --border-strong: #2c493b;
+            --bg-page: #0b1116;
+            --bg-surface: #131c24;
+            --bg-surface-alt: #19242e;
+            --text-primary: #eef4f8;
+            --text-secondary: #a2b5c4;
+            --text-muted: #72889a;
+            --border-color: #243340;
+            --border-strong: #324658;
 
-            --emerald-50: #0c291e;
-            --emerald-100: #113a2a;
-            --emerald-200: #164e38;
-            --emerald-600: #10b981;
-            --emerald-700: #059669;
-            --emerald-800: #34d399;
+            --accent-100: #123322;
+            --accent-50: #0d261a;
+            --accent-border: #1e5c39;
 
-            --indigo-50: #1e1b4b;
-            --indigo-600: #6366f1;
-            --indigo-700: #4f46e5;
+            --green-soft: #0d261a;
+            --green-border: #1e5c39;
+            --green-text: #4ade80;
 
-            --amber-50: #2a1f0a;
-            --amber-200: #4d3810;
-            --amber-800: #fcd34d;
+            --blue-soft: #10203a;
+            --blue-border: #1e40af;
+            --blue-text: #60a5fa;
+
+            --cat-khet-bg: #2e250b;
+            --cat-khet-text: #fde047;
+            --cat-bagicha-bg: #0e2c1b;
+            --cat-bagicha-text: #86efac;
+            --cat-road-bg: #1e1b4b;
+            --cat-road-text: #a5b4fc;
+
+            --amber-bg: #291f0a;
+            --amber-border: #523d12;
+            --amber-text: #fcd34d;
 
             --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
             --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.48);
-            --shadow-header: 0 4px 20px rgba(0, 0, 0, 0.48);
         }
 
-        /* =========================================
-           GLOBAL RESET & NATIVE APP FEEL
-           ========================================= */
+        [data-theme="dark"][data-profile="rinku_santosh"] {
+            --accent-100: #172a4f;
+            --accent-50: #10203a;
+            --accent-border: #2563eb;
+        }
+
+        /* =========================================================
+           GLOBAL RESET & MOBILE-FIRST TYPOGRAPHY
+           ========================================================= */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -109,299 +153,296 @@
             overflow: hidden;
         }
 
-        /* =========================================
-           STICKY TOP APP HEADER
-           ========================================= */
+        /* =========================================================
+           STICKY TOP APP BAR
+           ========================================================= */
         .app-header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: var(--bg-header);
+            z-index: 120;
+            background: var(--accent-grad);
             color: #ffffff;
-            box-shadow: var(--shadow-header);
-            padding: 13px 16px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 16px var(--accent-shadow);
+            transition: background var(--transition), box-shadow var(--transition);
         }
 
         .header-inner {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .brand-group {
+        .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 11px;
+            gap: 10px;
+            min-width: 0;
         }
 
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.25);
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 20px;
             flex-shrink: 0;
         }
 
-        .brand-text h1 {
-            font-size: 19px;
-            font-weight: 800;
-            letter-spacing: 0.2px;
-            line-height: 1.2;
+        .brand-titles {
+            min-width: 0;
         }
 
-        .brand-text p {
-            font-size: 11.5px;
-            color: rgba(255, 255, 255, 0.86);
+        .brand-titles h1 {
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .active-group-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             margin-top: 2px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .theme-btn {
             width: 40px;
             height: 40px;
             border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.16);
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            transition: transform 0.15s ease, background 0.2s ease;
             flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.2s ease;
         }
 
         .theme-btn:active {
             transform: scale(0.92);
         }
 
-        /* =========================================
+        /* =========================================================
            MAIN CONTAINER
-           ========================================= */
+           ========================================================= */
         .container {
-            max-width: 1080px;
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 16px 14px 40px;
+            padding: 14px 12px 42px;
         }
 
-        /* =========================================
-           GRAND TOTAL HERO SUMMARY CARD
-           ========================================= */
-        .hero-card {
-            background: var(--bg-hero);
-            color: #ffffff;
-            border-radius: var(--radius-lg);
-            padding: 18px 16px;
+        /* =========================================================
+           DUAL-OWNER INTERACTIVE SWITCHER CARDS
+           ========================================================= */
+        .switcher-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
             margin-bottom: 14px;
-            box-shadow: var(--shadow-md);
+        }
+
+        @media (min-width: 760px) {
+            .switcher-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+        }
+
+        .profile-card {
             position: relative;
+            border-radius: var(--radius-lg);
+            padding: 16px 15px;
+            cursor: pointer;
+            border: 2px solid var(--border-color);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.18s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
             overflow: hidden;
+            user-select: none;
         }
 
-        .hero-card::after {
-            content: "";
-            position: absolute;
-            top: -40px;
-            right: -40px;
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            pointer-events: none;
+        .profile-card:active {
+            transform: scale(0.985);
         }
 
-        .hero-top {
+        .profile-card.card-green.is-active {
+            background: var(--green-grad);
+            border-color: #15803d;
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(21, 128, 61, 0.28);
+        }
+
+        .profile-card.card-blue.is-active {
+            background: var(--blue-grad);
+            border-color: #1d4ed8;
+            color: #ffffff;
+            box-shadow: 0 10px 24px rgba(29, 78, 216, 0.28);
+        }
+
+        .profile-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .profile-card-title {
+            font-size: 15.5px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .profile-status-badge {
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .card-green .profile-status-badge {
+            background: var(--green-soft);
+            color: var(--green-text);
+            border: 1px solid var(--green-border);
+        }
+
+        .card-blue .profile-status-badge {
+            background: var(--blue-soft);
+            color: var(--blue-text);
+            border: 1px solid var(--blue-border);
+        }
+
+        .profile-card.is-active .profile-status-badge {
+            background: rgba(255, 255, 255, 0.22);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .profile-metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 11px;
+        }
+
+        .p-metric-box {
+            border-radius: var(--radius-sm);
+            padding: 8px 6px;
+            text-align: center;
+            background: var(--bg-surface-alt);
+            border: 1px solid var(--border-color);
+        }
+
+        .profile-card.is-active .p-metric-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .p-metric-val {
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .p-metric-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .profile-meta-strip {
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-        }
-
-        .hero-title {
-            font-size: 16px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .hero-hectare-pill {
+            gap: 6px;
             font-size: 12px;
             font-weight: 700;
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .hero-units-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .hero-unit-box {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            border-radius: var(--radius-md);
-            padding: 12px 8px;
-            text-align: center;
-            backdrop-filter: blur(4px);
-        }
-
-        .hero-unit-val {
-            font-size: 24px;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.3px;
-        }
-
-        .hero-unit-lbl {
-            font-size: 12px;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 3px;
-        }
-
-        .owner-breakdown {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .owner-box {
-            background: rgba(0, 0, 0, 0.16);
-            border-radius: var(--radius-sm);
-            padding: 10px 12px;
-        }
-
-        .owner-name {
-            font-size: 12px;
-            font-weight: 700;
-            color: #d1fae5;
-            margin-bottom: 4px;
-        }
-
-        .owner-stats {
-            font-size: 13px;
-            font-weight: 700;
-            line-height: 1.35;
-        }
-
-        .owner-ha {
-            font-size: 11px;
-            color: rgba(255, 255, 255, 0.8);
-            margin-top: 2px;
-        }
-
-        /* =========================================
-           SECONDARY COMPACT STATS CARDS
-           ========================================= */
-        .secondary-stats {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 12px;
             margin-bottom: 10px;
+            opacity: 0.92;
         }
 
-        @media (max-width: 560px) {
-            .secondary-stats {
-                grid-template-columns: 1fr;
-            }
+        .profile-split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border-strong);
         }
 
-        .stat-card {
-            background: var(--bg-surface);
+        .profile-card.is-active .profile-split-grid {
+            border-top-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .split-item {
+            border-radius: 9px;
+            padding: 7px 9px;
+            background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
-            border-radius: var(--radius-md);
-            padding: 13px 14px;
-            box-shadow: var(--shadow-sm);
         }
 
-        .stat-card-title {
-            font-size: 12px;
+        .profile-card.is-active .split-item {
+            background: rgba(0, 0, 0, 0.16);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .split-name {
+            font-size: 11px;
             font-weight: 700;
-            color: var(--text-secondary);
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            opacity: 0.85;
+            margin-bottom: 2px;
         }
 
-        .stat-card-main {
-            font-size: 15px;
+        .split-val {
+            font-size: 12px;
             font-weight: 800;
-            color: var(--text-primary);
+            line-height: 1.3;
         }
 
-        .stat-card-sub {
-            font-size: 11.5px;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-
-        .count-pair {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            height: 100%;
-            gap: 10px;
-        }
-
-        .count-item {
+        /* UP Standard Info Strip */
+        .unit-info-strip {
             text-align: center;
-        }
-
-        .count-num {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--emerald-700);
-            line-height: 1.1;
-        }
-
-        [data-theme="dark"] .count-num {
-            color: var(--emerald-800);
-        }
-
-        .count-lbl {
             font-size: 11.5px;
             font-weight: 600;
-            color: var(--text-secondary);
-            margin-top: 2px;
-        }
-
-        .count-divider {
-            width: 1px;
-            height: 32px;
-            background: var(--border-color);
-        }
-
-        .unit-info-note {
-            font-size: 11.5px;
             color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 16px;
-            padding: 6px 10px;
             background: var(--bg-surface);
             border: 1px dashed var(--border-strong);
             border-radius: var(--radius-sm);
+            padding: 7px 10px;
+            margin-bottom: 14px;
         }
 
-        /* =========================================
-           CONTROL PANEL (SEARCH + FILTERS + TOGGLE)
-           ========================================= */
-        .controls-box {
+        /* =========================================================
+           SEARCH & DUAL-ROW FILTER PANEL
+           ========================================================= */
+        .controls-panel {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
@@ -413,7 +454,7 @@
             gap: 11px;
         }
 
-        .search-wrapper {
+        .search-wrap {
             position: relative;
             display: flex;
             align-items: center;
@@ -425,12 +466,11 @@
             color: var(--text-muted);
             pointer-events: none;
             display: flex;
-            align-items: center;
         }
 
         .search-input {
             width: 100%;
-            padding: 12px 40px 12px 40px;
+            padding: 12px 38px 12px 40px;
             border: 1.5px solid var(--border-color);
             border-radius: var(--radius-md);
             background: var(--bg-surface-alt);
@@ -446,9 +486,9 @@
         }
 
         .search-input:focus {
-            border-color: var(--emerald-600);
+            border-color: var(--accent-600);
             background: var(--bg-surface);
-            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+            box-shadow: 0 0 0 3px var(--accent-shadow);
         }
 
         .clear-btn {
@@ -458,10 +498,10 @@
             height: 26px;
             border-radius: 50%;
             border: none;
-            background: var(--border-color);
+            background: var(--border-strong);
             color: var(--text-primary);
             font-size: 12px;
-            font-weight: bold;
+            font-weight: 800;
             cursor: pointer;
             display: none;
             align-items: center;
@@ -472,47 +512,79 @@
             display: flex;
         }
 
-        .filter-row {
+        .filter-block {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 8px;
         }
 
-        .chip-group {
+        .filter-row {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 7px;
             flex-wrap: wrap;
         }
 
-        .filter-chip {
+        .filter-row-label {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: var(--text-muted);
+            min-width: 52px;
+        }
+
+        .chip-btn {
             padding: 7px 12px;
             border-radius: 999px;
             border: 1px solid var(--border-color);
             background: var(--bg-surface-alt);
             color: var(--text-secondary);
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 700;
             font-family: inherit;
             cursor: pointer;
             transition: all var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
-        .filter-chip.active {
-            background: var(--emerald-700);
-            border-color: var(--emerald-700);
+        .chip-btn.active {
+            background: var(--accent-700);
+            border-color: var(--accent-700);
             color: #ffffff;
-            box-shadow: 0 2px 8px rgba(4, 120, 87, 0.25);
+            box-shadow: 0 3px 10px var(--accent-shadow);
         }
 
-        .expand-all-btn {
+        .toolbar-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .result-count-badge {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .result-count-badge strong {
+            color: var(--accent-700);
+        }
+
+        [data-theme="dark"] .result-count-badge strong {
+            color: var(--accent-border);
+        }
+
+        .expand-btn {
             padding: 7px 12px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--border-strong);
-            background: var(--bg-surface);
-            color: var(--emerald-800);
+            background: var(--bg-surface-alt);
+            color: var(--text-primary);
             font-size: 12.5px;
             font-weight: 700;
             font-family: inherit;
@@ -520,16 +592,16 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            transition: all var(--transition);
+            transition: background var(--transition);
         }
 
-        .expand-all-btn:hover {
-            background: var(--emerald-50);
+        .expand-btn:hover {
+            background: var(--accent-50);
         }
 
-        /* =========================================
-           LAND CARDS GRID (RESPONSIVE BOX LAYOUT)
-           ========================================= */
+        /* =========================================================
+           RESPONSIVE LAND CARDS GRID
+           ========================================================= */
         .lands-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -537,7 +609,7 @@
             align-items: start;
         }
 
-        @media (min-width: 820px) {
+        @media (min-width: 840px) {
             .lands-grid {
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px;
@@ -546,7 +618,7 @@
 
         .land-card {
             background: var(--bg-surface);
-            border: 1px solid var(--border-color);
+            border: 1.5px solid var(--border-color);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-sm);
             overflow: hidden;
@@ -554,12 +626,12 @@
         }
 
         .land-card.active {
-            border-color: var(--emerald-600);
+            border-color: var(--accent-600);
             box-shadow: var(--shadow-md);
         }
 
         .land-header {
-            padding: 15px;
+            padding: 14px 15px;
             cursor: pointer;
             display: flex;
             flex-direction: column;
@@ -580,42 +652,49 @@
         }
 
         .land-info {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
             flex: 1;
             min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
-        .land-badges {
+        .badges-row {
             display: flex;
             align-items: center;
-            gap: 6px;
             flex-wrap: wrap;
+            gap: 5px;
         }
 
-        .village-badge {
+        .badge {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            gap: 3px;
             font-size: 11px;
             font-weight: 700;
-            padding: 3px 8px;
+            padding: 2.5px 8px;
             border-radius: 999px;
-            background: var(--emerald-50);
-            color: var(--emerald-800);
-            border: 1px solid var(--emerald-100);
         }
 
-        .plot-count-pill {
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 999px;
+        .badge-village {
+            background: var(--accent-50);
+            color: var(--accent-700);
+            border: 1px solid var(--accent-border);
+        }
+
+        [data-theme="dark"] .badge-village {
+            color: #ffffff;
+        }
+
+        .badge-count {
             background: var(--bg-surface-alt);
             color: var(--text-secondary);
             border: 1px solid var(--border-color);
         }
+
+        .badge-khet { background: var(--cat-khet-bg); color: var(--cat-khet-text); }
+        .badge-bagicha { background: var(--cat-bagicha-bg); color: var(--cat-bagicha-text); }
+        .badge-road { background: var(--cat-road-bg); color: var(--cat-road-text); }
 
         .land-title {
             font-size: 16px;
@@ -636,78 +715,68 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            transition: transform 0.25s ease, background var(--transition), color var(--transition);
+            transition: transform 0.24s ease, background var(--transition), color var(--transition);
         }
 
         .land-card.active .chevron-box {
             transform: rotate(180deg);
-            background: var(--emerald-700);
-            border-color: var(--emerald-700);
+            background: var(--accent-700);
+            border-color: var(--accent-700);
             color: #ffffff;
         }
 
-        /* Parent Summary Strip */
-        .parent-summary-strip {
+        /* Parent Metric Chips */
+        .parent-metrics {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 8px;
         }
 
         @media (max-width: 400px) {
-            .parent-summary-strip {
+            .parent-metrics {
                 grid-template-columns: 1fr;
             }
         }
 
-        .summary-pill {
+        .metric-chip {
             background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             padding: 8px 10px;
         }
 
-        .summary-pill.our-share {
-            background: var(--emerald-50);
-            border-color: var(--emerald-200);
+        .metric-chip.is-share {
+            background: var(--accent-50);
+            border-color: var(--accent-border);
         }
 
-        .summary-pill.pending-pill {
-            background: var(--amber-50);
-            border-color: var(--amber-200);
-            grid-column: 1 / -1;
-            text-align: center;
-            color: var(--amber-800);
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .summary-pill-lbl {
+        .metric-chip-lbl {
             font-size: 10.5px;
             font-weight: 700;
             color: var(--text-muted);
             margin-bottom: 2px;
         }
 
-        .summary-pill.our-share .summary-pill-lbl {
-            color: var(--emerald-800);
+        .metric-chip.is-share .metric-chip-lbl {
+            color: var(--accent-700);
         }
 
-        .summary-pill-val {
+        [data-theme="dark"] .metric-chip.is-share .metric-chip-lbl {
+            color: #cbd5e1;
+        }
+
+        .metric-chip-val {
             font-size: 12.5px;
             font-weight: 800;
             color: var(--text-primary);
             line-height: 1.3;
         }
 
-        .summary-pill.our-share .summary-pill-val {
-            color: var(--emerald-800);
-        }
-
-        /* Smooth Accordion Container */
+        /* Accordion Wrapper */
         .plots-wrapper {
             display: grid;
             grid-template-rows: 0fr;
-            transition: grid-template-rows 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: grid-template-rows 0.26s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .land-card.active .plots-wrapper {
@@ -720,122 +789,101 @@
 
         .plots-list {
             padding: 12px 14px 14px;
+            border-top: 1px dashed var(--border-color);
             display: flex;
             flex-direction: column;
             gap: 12px;
-            border-top: 1px dashed var(--border-color);
         }
 
-        /* =========================================
-           CHILD PLOT BOXES
-           ========================================= */
-        .plot-box {
+        /* =========================================================
+           CHILD PLOT CARDS
+           ========================================================= */
+        .plot-card {
             background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-md);
             padding: 12px;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
         }
 
-        .plot-header {
+        .plot-top {
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .plot-label-group {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            min-width: 0;
+        .plot-title-wrap {
             flex: 1;
-        }
-
-        .plot-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--emerald-600);
-            flex-shrink: 0;
+            min-width: 160px;
         }
 
         .plot-title {
             font-size: 14.5px;
             font-weight: 800;
             color: var(--text-primary);
-            word-break: break-word;
-        }
-
-        .plot-top-actions {
             display: flex;
             align-items: center;
             gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .plot-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent-600);
             flex-shrink: 0;
+        }
+
+        .plot-meta-line {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            word-break: break-word;
         }
 
         .hissedar-btn {
             padding: 6px 10px;
-            border-radius: 8px;
-            border: 1px solid var(--indigo-600);
-            background: var(--indigo-50);
-            color: var(--indigo-700);
+            border-radius: 9px;
+            border: 1px solid var(--accent-600);
+            background: var(--accent-50);
+            color: var(--accent-700);
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
             font-family: inherit;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            transition: transform 0.15s ease, background 0.15s ease;
+            white-space: nowrap;
+            transition: transform 0.14s ease;
         }
 
         [data-theme="dark"] .hissedar-btn {
-            color: #c7d2fe;
-            border-color: #6366f1;
+            color: #ffffff;
         }
 
         .hissedar-btn:active {
             transform: scale(0.95);
         }
 
-        .copy-btn {
-            padding: 6px 9px;
-            border-radius: 8px;
-            border: 1px solid var(--border-strong);
-            background: var(--bg-surface);
-            color: var(--text-secondary);
-            font-size: 12px;
-            font-weight: 600;
-            font-family: inherit;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            transition: all 0.15s ease;
-        }
-
-        .copy-btn:active {
-            transform: scale(0.94);
-        }
-
-        /* Plot Area Mini-Tables */
-        .area-strip {
+        .area-box {
             background: var(--bg-surface);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-sm);
             padding: 8px 10px;
         }
 
-        .area-strip.share-strip {
-            background: var(--emerald-50);
-            border-color: var(--emerald-200);
+        .area-box.share-box {
+            background: var(--accent-50);
+            border-color: var(--accent-border);
         }
 
-        .area-strip-header {
+        .area-box-head {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -845,17 +893,21 @@
             margin-bottom: 6px;
         }
 
-        .area-strip.share-strip .area-strip-header {
-            color: var(--emerald-800);
+        .area-box.share-box .area-box-head {
+            color: var(--accent-700);
         }
 
-        .mini-unit-grid {
+        [data-theme="dark"] .area-box.share-box .area-box-head {
+            color: #e2e8f0;
+        }
+
+        .mini-units {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 6px;
         }
 
-        .mini-unit-cell {
+        .mini-cell {
             background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
             border-radius: 7px;
@@ -863,86 +915,83 @@
             text-align: center;
         }
 
-        .area-strip.share-strip .mini-unit-cell {
-            background: rgba(255, 255, 255, 0.7);
-            border-color: var(--emerald-200);
+        .area-box.share-box .mini-cell {
+            background: rgba(255, 255, 255, 0.72);
+            border-color: var(--accent-border);
         }
 
-        [data-theme="dark"] .area-strip.share-strip .mini-unit-cell {
-            background: rgba(0, 0, 0, 0.25);
+        [data-theme="dark"] .area-box.share-box .mini-cell {
+            background: rgba(0, 0, 0, 0.28);
         }
 
-        .mini-u-val {
+        .mini-val {
             font-size: 13.5px;
             font-weight: 800;
             color: var(--text-primary);
             line-height: 1.15;
         }
 
-        .mini-u-lbl {
+        .mini-lbl {
             font-size: 10px;
             font-weight: 600;
             color: var(--text-muted);
         }
 
-        .pending-badge-box {
-            background: var(--amber-50);
-            border: 1px dashed var(--amber-200);
-            color: var(--amber-800);
-            border-radius: var(--radius-sm);
-            padding: 8px 10px;
-            font-size: 12px;
-            font-weight: 700;
-            text-align: center;
-        }
-
-        .action-row {
+        .plot-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 7px;
         }
 
-        .action-btn {
+        .act-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            padding: 10px 8px;
+            gap: 5px;
+            padding: 9px 8px;
             border-radius: 10px;
             text-decoration: none;
-            color: #ffffff;
-            font-size: 13px;
+            font-size: 12.5px;
             font-weight: 700;
-            transition: transform 0.15s ease, filter 0.15s ease;
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.14s ease, opacity 0.15s ease;
         }
 
-        .action-btn:active {
-            transform: scale(0.97);
+        .act-btn:active {
+            transform: scale(0.96);
         }
 
         .btn-khasra {
-            background: linear-gradient(135deg, var(--indigo-600), var(--indigo-700));
-            box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            color: #ffffff;
         }
 
         .btn-khatauni {
-            background: linear-gradient(135deg, var(--emerald-600), var(--emerald-700));
-            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.2);
+            background: var(--accent-grad);
+            color: #ffffff;
         }
 
-        /* =========================================
-           MODAL / BOTTOM SHEET FOR HISSEDARS
-           ========================================= */
+        .btn-copy {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 9px 11px;
+        }
+
+        /* =========================================================
+           HISSEDAR MODAL / BOTTOM SHEET
+           ========================================================= */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.58);
+            background: rgba(0, 0, 0, 0.6);
             backdrop-filter: blur(3px);
             z-index: 500;
             display: none;
             align-items: flex-end;
             justify-content: center;
-            padding: 0;
         }
 
         @media (min-width: 640px) {
@@ -959,14 +1008,14 @@
         .modal-sheet {
             background: var(--bg-surface);
             width: 100%;
-            max-width: 620px;
+            max-width: 640px;
             max-height: 88vh;
             border-radius: 20px 20px 0 0;
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.28);
-            animation: slideUp 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.3);
+            animation: sheetUp 0.22s ease;
         }
 
         @media (min-width: 640px) {
@@ -976,78 +1025,69 @@
             }
         }
 
-        @keyframes slideUp {
-            from { transform: translateY(30px); opacity: 0; }
+        @keyframes sheetUp {
+            from { transform: translateY(28px); opacity: 0; }
             to { transform: translateY(0); opacity: 1; }
         }
 
-        .modal-header {
-            background: var(--bg-header);
+        .modal-head {
+            background: var(--accent-grad);
             color: #ffffff;
-            padding: 15px 16px;
+            padding: 14px 16px;
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
-            flex-shrink: 0;
         }
 
         .modal-title {
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 800;
             line-height: 1.3;
         }
 
         .modal-meta {
             font-size: 11.5px;
-            color: rgba(255, 255, 255, 0.88);
+            opacity: 0.9;
             margin-top: 3px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
+            word-break: break-word;
         }
 
-        .modal-close-btn {
+        .modal-close {
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             background: rgba(255, 255, 255, 0.16);
             color: #ffffff;
             font-size: 16px;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             flex-shrink: 0;
         }
 
-        .modal-summary-bar {
+        .modal-summary {
             padding: 10px 16px;
             background: var(--bg-surface-alt);
             border-bottom: 1px solid var(--border-color);
             font-size: 12.5px;
             font-weight: 700;
-            color: var(--text-primary);
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
+            flex-wrap: wrap;
             gap: 6px;
-            flex-shrink: 0;
         }
 
-        .modal-search-bar {
+        .modal-search-box {
             padding: 10px 16px;
             border-bottom: 1px solid var(--border-color);
-            flex-shrink: 0;
         }
 
         .modal-search-input {
             width: 100%;
             padding: 10px 12px;
-            border: 1.5px solid var(--border-color);
             border-radius: 10px;
+            border: 1.5px solid var(--border-color);
             background: var(--bg-surface-alt);
             color: var(--text-primary);
             font-size: 14px;
@@ -1056,7 +1096,7 @@
         }
 
         .modal-search-input:focus {
-            border-color: var(--emerald-600);
+            border-color: var(--accent-600);
             background: var(--bg-surface);
         }
 
@@ -1069,36 +1109,36 @@
             gap: 9px;
         }
 
-        .hissedar-row {
+        .holder-card {
             background: var(--bg-surface-alt);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 11px 12px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
-        .hissedar-row.is-owner {
-            background: var(--emerald-50);
-            border-color: var(--emerald-600);
+        .holder-card.is-highlighted {
+            background: var(--accent-50);
+            border-color: var(--accent-600);
         }
 
-        .hissedar-row-top {
+        .holder-top {
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
             gap: 8px;
         }
 
-        .hissedar-name-wrap {
+        .holder-name-group {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 6px;
         }
 
-        .hissedar-idx {
+        .holder-idx {
             width: 22px;
             height: 22px;
             border-radius: 6px;
@@ -1112,27 +1152,26 @@
             flex-shrink: 0;
         }
 
-        .hissedar-row.is-owner .hissedar-idx {
-            background: var(--emerald-700);
+        .holder-card.is-highlighted .holder-idx {
+            background: var(--accent-700);
             color: #ffffff;
         }
 
-        .hissedar-name {
+        .holder-name {
             font-size: 14.5px;
             font-weight: 800;
-            color: var(--text-primary);
         }
 
-        .our-tag {
+        .active-tag {
             font-size: 10.5px;
             font-weight: 800;
             padding: 2px 7px;
             border-radius: 999px;
-            background: var(--emerald-700);
+            background: var(--accent-700);
             color: #ffffff;
         }
 
-        .share-frac-pill {
+        .share-badge {
             font-size: 11.5px;
             font-weight: 700;
             padding: 3px 8px;
@@ -1143,24 +1182,27 @@
             white-space: nowrap;
         }
 
-        .hissedar-sub {
+        .holder-sub {
             font-size: 12px;
             color: var(--text-secondary);
-            line-height: 1.35;
         }
 
-        .hissedar-area-line {
+        .holder-area {
             font-size: 12px;
             font-weight: 700;
-            color: var(--emerald-800);
+            color: var(--accent-700);
             padding-top: 4px;
             border-top: 1px dashed var(--border-color);
         }
 
+        [data-theme="dark"] .holder-area {
+            color: #cbd5e1;
+        }
+
         .orders-box {
-            margin-top: 8px;
-            background: var(--amber-50);
-            border: 1px solid var(--amber-200);
+            margin-top: 6px;
+            background: var(--amber-bg);
+            border: 1px solid var(--amber-border);
             border-radius: 12px;
             padding: 12px;
         }
@@ -1168,24 +1210,23 @@
         .orders-title {
             font-size: 13px;
             font-weight: 800;
-            color: var(--amber-800);
+            color: var(--amber-text);
             margin-bottom: 6px;
         }
 
-        .order-item {
+        .order-line {
             font-size: 12px;
-            color: var(--text-primary);
-            line-height: 1.45;
+            line-height: 1.48;
             margin-bottom: 6px;
         }
 
-        .order-item:last-child {
+        .order-line:last-child {
             margin-bottom: 0;
         }
 
-        /* =========================================
+        /* =========================================================
            EMPTY STATE, FOOTER & TOAST
-           ========================================= */
+           ========================================================= */
         .empty-state {
             display: none;
             background: var(--bg-surface);
@@ -1211,29 +1252,26 @@
 
         .toast {
             position: fixed;
-            bottom: 24px;
+            bottom: 22px;
             left: 50%;
             transform: translateX(-50%) translateY(90px);
-            background: #0f241a;
+            background: #0f172a;
             color: #ffffff;
             padding: 11px 18px;
             border-radius: 999px;
             font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
             z-index: 999;
             opacity: 0;
             pointer-events: none;
-            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.28s ease;
+            transition: transform 0.25s ease, opacity 0.25s ease;
             white-space: nowrap;
         }
 
         [data-theme="dark"] .toast {
-            background: #ecfdf5;
-            color: #064e3b;
+            background: #f8fafc;
+            color: #0f172a;
         }
 
         .toast.show {
@@ -1242,145 +1280,143 @@
         }
 
         @media (max-width: 400px) {
-            .hero-unit-val {
-                font-size: 20px;
-            }
-            .owner-breakdown {
-                grid-template-columns: 1fr;
-            }
+            .p-metric-val { font-size: 18px; }
+            .profile-split-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Sticky App Header -->
+    <!-- Sticky Top App Bar -->
     <header class="app-header">
         <div class="header-inner">
-            <div class="brand-group">
-                <div class="brand-icon" aria-hidden="true">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="M9 12l2 2 4-4"/>
-                    </svg>
-                </div>
-                <div class="brand-text">
-                    <h1>मेरी जमीन</h1>
-                    <p>खसरा, खतौनी एवं हिस्सेदार रिकॉर्ड</p>
+            <div class="brand-wrap">
+                <div class="brand-logo" aria-hidden="true">🌾</div>
+                <div class="brand-titles">
+                    <h1>मेरी जमीन | भूमि रिकॉर्ड</h1>
+                    <div class="active-group-pill" id="headerGroupBadge">सक्रिय: धनन्जय + रंजन</div>
                 </div>
             </div>
-
             <button type="button" class="theme-btn" id="themeToggle" aria-label="थीम बदलें" title="लाइट / डार्क मोड"></button>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="container">
-
-        <!-- GRAND TOTAL HERO SUMMARY CARD -->
-        <section class="hero-card" aria-label="धनन्जय और रंजन की कुल जमीन">
-            <div class="hero-top">
-                <div class="hero-title">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                    </svg>
-                    धनन्जय + रंजन की कुल जमीन (मिलाकर)
+        <!-- Dual-Owner Interactive Switcher Cards -->
+        <section class="switcher-grid" aria-label="खातेदार समूह चुनें">
+            <!-- Profile 1: Dhananjay + Ranjan -->
+            <div class="profile-card card-green is-active" id="card_dhananjay_ranjan" role="button" tabindex="0">
+                <div class="profile-card-top">
+                    <div class="profile-card-title">धनन्जय + रंजन की कुल जमीन</div>
+                    <span class="profile-status-badge" id="badge_dhananjay_ranjan">✓ सक्रिय</span>
                 </div>
-                <span class="hero-hectare-pill" id="heroTotalHectare">0.0000 हे०</span>
+                <div class="profile-metrics-row">
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="dr_bigha">0</div>
+                        <div class="p-metric-lbl">बीघा</div>
+                    </div>
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="dr_biswa">0.00</div>
+                        <div class="p-metric-lbl">बिस्वा</div>
+                    </div>
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="dr_dismil">0.00</div>
+                        <div class="p-metric-lbl">डिसमिल</div>
+                    </div>
+                </div>
+                <div class="profile-meta-strip">
+                    <span id="dr_ha">0.0000 हे०</span>
+                    <span id="dr_plots">0 गाटा</span>
+                </div>
+                <div class="profile-split-grid">
+                    <div class="split-item">
+                        <div class="split-name">धनन्जय का हिस्सा</div>
+                        <div class="split-val" id="dr_p1">-</div>
+                    </div>
+                    <div class="split-item">
+                        <div class="split-name">रंजन का हिस्सा</div>
+                        <div class="split-val" id="dr_p2">-</div>
+                    </div>
+                </div>
             </div>
 
-            <div class="hero-units-grid">
-                <div class="hero-unit-box">
-                    <div class="hero-unit-val" id="heroBigha">0</div>
-                    <div class="hero-unit-lbl">बीघा</div>
+            <!-- Profile 2: Rinku Singh + Santosh Kumar Singh -->
+            <div class="profile-card card-blue" id="card_rinku_santosh" role="button" tabindex="0">
+                <div class="profile-card-top">
+                    <div class="profile-card-title">रिंकू सिंह + सन्तोष कुमार सिंह की कुल जमीन</div>
+                    <span class="profile-status-badge" id="badge_rinku_santosh">देखें</span>
                 </div>
-                <div class="hero-unit-box">
-                    <div class="hero-unit-val" id="heroBiswa">0.00</div>
-                    <div class="hero-unit-lbl">बिस्वा</div>
+                <div class="profile-metrics-row">
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="rs_bigha">0</div>
+                        <div class="p-metric-lbl">बीघा</div>
+                    </div>
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="rs_biswa">0.00</div>
+                        <div class="p-metric-lbl">बिस्वा</div>
+                    </div>
+                    <div class="p-metric-box">
+                        <div class="p-metric-val" id="rs_dismil">0.00</div>
+                        <div class="p-metric-lbl">डिसमिल</div>
+                    </div>
                 </div>
-                <div class="hero-unit-box">
-                    <div class="hero-unit-val" id="heroDismil">0.00</div>
-                    <div class="hero-unit-lbl">डिसमिल</div>
+                <div class="profile-meta-strip">
+                    <span id="rs_ha">0.0000 हे०</span>
+                    <span id="rs_plots">0 गाटा</span>
                 </div>
-            </div>
-
-            <div class="owner-breakdown">
-                <div class="owner-box">
-                    <div class="owner-name">धनन्जय (अकेले का हिस्सा)</div>
-                    <div class="owner-stats" id="dhananjayStats">0 बीघा 0.00 बिस्वा • 0.00 डिसमिल</div>
-                    <div class="owner-ha" id="dhananjayHa">0.0000 हेक्टेयर</div>
-                </div>
-                <div class="owner-box">
-                    <div class="owner-name">रंजन (अकेले का हिस्सा)</div>
-                    <div class="owner-stats" id="ranjanStats">0 बीघा 0.00 बिस्वा • 0.00 डिसमिल</div>
-                    <div class="owner-ha" id="ranjanHa">0.0000 हेक्टेयर</div>
+                <div class="profile-split-grid">
+                    <div class="split-item">
+                        <div class="split-name">रिंकू सिंह का हिस्सा</div>
+                        <div class="split-val" id="rs_p1">-</div>
+                    </div>
+                    <div class="split-item">
+                        <div class="split-name">सन्तोष कुमार सिंह का हिस्सा</div>
+                        <div class="split-val" id="rs_p2">-</div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Secondary Compact Stats Cards -->
-        <section class="secondary-stats" aria-label="कुल दर्ज रकबा और संख्या">
-            <div class="stat-card">
-                <div class="stat-card-title">
-                    <span>कुल दर्ज रकबा (सभी गाटों का योग)</span>
-                    <span id="allPlotsHa">0.0000 हे०</span>
-                </div>
-                <div class="stat-card-main" id="allPlotsAreaText">0 बीघा 0.00 बिस्वा | 0.00 डिसमिल</div>
-                <div class="stat-card-sub">खतौनी में उपलब्ध सभी गाटों का संयुक्त क्षेत्रफल</div>
-            </div>
-
-            <div class="stat-card">
-                <div class="count-pair">
-                    <div class="count-item">
-                        <div class="count-num" id="totalLands">0</div>
-                        <div class="count-lbl">कुल जमीनें</div>
-                    </div>
-                    <div class="count-divider"></div>
-                    <div class="count-item">
-                        <div class="count-num" id="totalPlots">0</div>
-                        <div class="count-lbl">कुल गाटा</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- UP Standard Unit Info Note -->
-        <div class="unit-info-note">
+        <!-- UP Standard Conversion Reference -->
+        <div class="unit-info-strip">
             UP मानक: 1 हेक्टेयर = 3.9537 बीघा (1 बीघा = 20 बिस्वा) = 247.11 डिसमिल
         </div>
 
-        <!-- Search & Filter Control Box -->
-        <section class="controls-box" aria-label="खोज और फ़िल्टर">
-            <div class="search-wrapper">
+        <!-- Search & Dual-Row Filter Panel -->
+        <section class="controls-panel" aria-label="खोज और फ़िल्टर">
+            <div class="search-wrap">
                 <span class="search-icon" aria-hidden="true">
                     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="11" cy="11" r="8"/>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
                     </svg>
                 </span>
-                <input
-                    type="text"
-                    id="searchInput"
-                    class="search-input"
-                    placeholder="जमीन, गाटा नंबर या हिस्सेदार का नाम खोजें..."
-                    autocomplete="off"
-                >
+                <input type="text" id="searchInput" class="search-input" placeholder="जमीन, गाटा नंबर, यूनीक कोड या हिस्सेदार का नाम खोजें..." autocomplete="off">
                 <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="खोज साफ करें">✕</button>
             </div>
 
-            <div class="filter-row">
-                <div class="chip-group" role="tablist" aria-label="फ़िल्टर विकल्प">
-                    <button type="button" class="filter-chip active" data-filter="all">सभी</button>
-                    <button type="button" class="filter-chip" data-filter="hurahuri">हुरहुरी</button>
-                    <button type="button" class="filter-chip" data-filter="khepatPur">खेपत पुर</button>
-                    <button type="button" class="filter-chip" data-filter="ourShare">केवल हमारा हिस्सा</button>
+            <div class="filter-block">
+                <!-- Row 1: Village Filter -->
+                <div class="filter-row" role="group" aria-label="गांव फ़िल्टर">
+                    <span class="filter-row-label">गांव:</span>
+                    <button type="button" class="chip-btn active" data-village="all">सभी गांव</button>
+                    <button type="button" class="chip-btn" data-village="hurahuri">हुरहुरी</button>
+                    <button type="button" class="chip-btn" data-village="khepatPur">खेपत पुर</button>
                 </div>
 
-                <button type="button" id="expandAllBtn" class="expand-all-btn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="7 13 12 18 17 13"/>
-                        <polyline points="7 6 12 11 17 6"/>
-                    </svg>
-                    <span id="expandAllText">सभी खोलें</span>
+                <!-- Row 2: Category Filter -->
+                <div class="filter-row" role="group" aria-label="जमीन प्रकार फ़िल्टर">
+                    <span class="filter-row-label">प्रकार:</span>
+                    <button type="button" class="chip-btn active" data-category="all">सभी प्रकार</button>
+                    <button type="button" class="chip-btn" data-category="khet">🌾 खेत</button>
+                    <button type="button" class="chip-btn" data-category="bagicha">🌳 बगीचा</button>
+                    <button type="button" class="chip-btn" data-category="road">🛣️ रोड</button>
+                </div>
+            </div>
+
+            <div class="toolbar-bottom">
+                <div class="result-count-badge" id="resultCountBadge">दिखा रहा है: <strong>0</strong> जमीनें (<strong>0</strong> गाटा)</div>
+                <button type="button" id="expandAllBtn" class="expand-btn">
+                    <span id="expandAllText">▼ सभी खोलें</span>
                 </button>
             </div>
         </section>
@@ -1391,90 +1427,73 @@
         <!-- Empty State -->
         <div id="noResult" class="empty-state">
             <h3>कोई रिकॉर्ड नहीं मिला</h3>
-            <p>कृपया दूसरा नाम, गाटा संख्या या फ़िल्टर आज़माएं।</p>
+            <p>कृपया दूसरा नाम, गाटा नंबर या फ़िल्टर आज़माएं।</p>
         </div>
 
-        <!-- Footer -->
         <footer class="footer">
-            मेरी जमीन © 2026 | भूमि रिकॉर्ड एवं हिस्सेदार प्रबंधन
+            मेरी जमीन © 2026 | भूमि रिकॉर्ड एवं हिस्सेदार प्रबंधन (ऑफ़लाइन व APK रेडी)
         </footer>
     </main>
 
     <!-- Hissedar Modal / Bottom Sheet -->
     <div id="hissedarModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalPlotTitle">
         <div class="modal-sheet">
-            <div class="modal-header">
+            <div class="modal-head">
                 <div>
                     <div class="modal-title" id="modalPlotTitle">गाटा संख्या</div>
                     <div class="modal-meta" id="modalPlotMeta"></div>
                 </div>
-                <button type="button" id="closeModalBtn" class="modal-close-btn" aria-label="बंद करें">✕</button>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="बंद करें">✕</button>
             </div>
-            <div class="modal-summary-bar" id="modalSummaryBar"></div>
-            <div class="modal-search-bar" id="modalSearchWrap">
-                <input
-                    type="text"
-                    id="modalSearchInput"
-                    class="modal-search-input"
-                    placeholder="हिस्सेदार का नाम या पिता का नाम खोजें..."
-                    autocomplete="off"
-                >
+            <div class="modal-summary" id="modalSummaryBar"></div>
+            <div class="modal-search-box" id="modalSearchWrap">
+                <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="हिस्सेदार का नाम या पिता का नाम खोजें..." autocomplete="off">
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
-    <!-- Bottom Toast Notification -->
-    <div id="toast" class="toast" role="status" aria-live="polite">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-        </svg>
-        <span id="toastMessage">गाटा संख्या कॉपी हो गई!</span>
-    </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite">गाटा संख्या कॉपी हो गई!</div>
 
     <script>
-        // =====================================
-        // UP STANDARD LAND UNIT CONVERSION
-        // 1 Hectare = 3.953686105 Pucca Bigha (1 Bigha = 20 Biswa)
-        // 1 Hectare = 247.1053815 Dismil (Decimal)
-        // =====================================
+        // =========================================================
+        // UP STANDARD LAND UNIT CONVERSION (EXACT FORMULAS)
+        // =========================================================
         const HECTARE_TO_BIGHA = 3.953686105;
-        const HECTARE_TO_DISMIL = 247.1053815;
+        const HECTARE_TO_DISMIL = 247.10538147;
 
-        function convertHectare(hectare) {
-            const safeHa = Math.max(0, Number(hectare) || 0);
-            const totalBigha = safeHa * HECTARE_TO_BIGHA;
+        function convertHa(ha) {
+            const safe = Math.max(0, Number(ha) || 0);
+            const totalBigha = safe * HECTARE_TO_BIGHA;
             const bigha = Math.floor(totalBigha);
             const biswa = ((totalBigha - bigha) * 20).toFixed(2);
-            const dismil = (safeHa * HECTARE_TO_DISMIL).toFixed(2);
-            return {
-                bigha,
-                biswa,
-                dismil,
-                hectare: safeHa.toFixed(4)
-            };
+            const dismil = (safe * HECTARE_TO_DISMIL).toFixed(2);
+            return { bigha, biswa, dismil, ha: safe.toFixed(4) };
         }
 
-        function formatCompactArea(hectare) {
-            const u = convertHectare(hectare);
-            return `${u.bigha} बीघा ${u.biswa} बिस्वा | ${u.dismil} डिसमिल`;
+        function fmtCompact(ha) {
+            const u = convertHa(ha);
+            return `${u.bigha} बीघा ${u.biswa} बिस्वा • ${u.dismil} डिसमिल`;
         }
 
-        // =====================================
-        // LOCATIONS & SHARED KHATEDAR LISTS
-        // =====================================
+        // =========================================================
+        // BASE URLS, LABELS & SHARED HOLDER ARRAYS
+        // =========================================================
         const locations = {
             hurahuri: "https://www.bhukhoj.in/map/194-Jaunpur/00986-Kerakat/203250-Hurahuri/",
             khepatPur: "https://www.bhukhoj.in/map/194-Jaunpur/00986-Kerakat/203205-Khepat%20Pur/"
         };
 
-        const villageNames = {
-            hurahuri: "हुरहुरी",
-            khepatPur: "खेपत पुर"
+        const villageLabels = { hurahuri: "हुरहुरी", khepatPur: "खेपत पुर" };
+        const categoryMeta = {
+            khet: { label: "🌾 खेत", cls: "badge-khet" },
+            bagicha: { label: "🌳 बगीचा", cls: "badge-bagicha" },
+            road: { label: "🛣️ रोड", cls: "badge-road" }
         };
 
-        // 22 Hissedars base list for Gata 801 & 1077
-        const base22Hissedars = [
+        // 22 Holders Base (Plots 801 & 1077)
+        const BASE_22 = [
             { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
             { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "अरविन्दकुमार", father: "फतेहबहादुर", address: "नि. ग्राम" },
@@ -1483,36 +1502,36 @@
             { name: "कुलदीप नावा0 उम्र 8वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
             { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
-            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", tag: "dhananjay" },
             { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
-            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", tag: "ranjan" },
             { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम", tag: "rinku" },
             { name: "विजेंद्र", father: "भद्रसेन", address: "नि. ग्राम" },
             { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
             { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
             { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम", tag: "santosh" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
         ];
 
-        const hissedars801 = base22Hissedars.map((p, idx) => ({
-            ...p,
-            share: idx === 0 ? "1/47" : "1/22",
-            area: idx === 0 ? 0.001100 : (idx === 1 ? 0.003900 : 0.002300)
+        const HOLDERS_801 = BASE_22.map((h, i) => ({
+            ...h,
+            share: i === 0 ? "1/47" : "1/22",
+            ha: i === 0 ? 0.001100 : (i === 1 ? 0.003900 : 0.002300)
         }));
 
-        const hissedars1077 = base22Hissedars.map((p, idx) => ({
-            ...p,
+        const HOLDERS_1077 = BASE_22.map((h, i) => ({
+            ...h,
             share: "1/22",
-            area: idx === 7 ? 0.001400 : 0.001600
+            ha: i === 7 ? 0.001400 : 0.001600
         }));
 
-        // 27 Hissedars base list for Gata 616 & 621
-        const base27Hissedars616 = [
+        // 27 Holders Base (Plots 616 & 621/1185×)
+        const BASE_27_616 = [
             { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
             { name: "अमन कुमार", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
@@ -1523,43 +1542,40 @@
             { name: "गजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
-            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", tag: "dhananjay" },
             { name: "नीलम", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "बृजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
-            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", tag: "ranjan" },
             { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम", tag: "rinku" },
             { name: "विजेंद्र", father: "भद्र सेन", address: "नि. ग्राम" },
             { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
             { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
             { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम", tag: "santosh" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
         ];
 
-        const hissedars616 = base27Hissedars616.map((p, idx) => ({
-            ...p,
+        const HOLDERS_616 = BASE_27_616.map((h, i) => ({
+            ...h,
             share: "1/27",
-            area: idx === 2 ? 0.004200 : 0.004300
+            ha: i === 2 ? 0.004200 : 0.004300
         }));
 
-        const zeroAreaIdx621 = new Set([0, 7, 11, 17, 18, 25, 26]);
-        const hissedars621 = base27Hissedars616.map((p, idx) => ({
-            ...p,
-            name: idx === 13 ? "बृजेन्द्रप्रताप" : p.name,
-            father: idx === 13 ? "बलभद्र ऊर्फ भद्रसेन" : (idx === 18 ? "भद्रसेन" : p.father),
-            address: idx === 13 ? "नि. ग्राम" : (idx === 18 ? "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" : p.address),
+        const ZERO_IDX_621 = new Set([0, 7, 11, 17, 18, 25, 26]);
+        const HOLDERS_621_SHARED = BASE_27_616.map((h, i) => ({
+            ...h,
             share: "1/26",
-            area: zeroAreaIdx621.has(idx) ? 0.000000 : 0.000100
+            ha: ZERO_IDX_621.has(i) ? 0.000000 : 0.000100
         }));
 
-        // 28 Hissedars base list for Gata 620 & 617
-        const base28Hissedars = [
+        // 28 Holders Base (Plots 620 & 617)
+        const BASE_28 = [
             { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
             { name: "अमन कुमार", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
@@ -1571,39 +1587,39 @@
             { name: "गजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
-            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", tag: "dhananjay" },
             { name: "नीलम", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "बृजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
-            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", tag: "ranjan" },
             { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम", tag: "rinku" },
             { name: "विजेंद्र", father: "भद्र सेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
             { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
             { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम", tag: "santosh" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
         ];
 
-        const hissedars620 = base28Hissedars.map((p, idx) => ({
-            ...p,
+        const HOLDERS_620 = BASE_28.map((h, i) => ({
+            ...h,
             share: "1/28",
-            area: idx === 6 ? 0.003700 : 0.003900
+            ha: i === 6 ? 0.003700 : 0.003900
         }));
 
-        const hissedars617 = base28Hissedars.map((p, idx) => ({
-            ...p,
+        const HOLDERS_617 = BASE_28.map((h, i) => ({
+            ...h,
             share: "1/28",
-            area: idx === 5 ? 0.001600 : 0.001200
+            ha: i === 5 ? 0.001600 : 0.001200
         }));
 
-        // 27 Hissedars base list for Gata 269 & 1073 (Khata 00541)
-        const base27Khata00541 = [
+        // 27 Holders Base for Khata 00541 (Plots 1073 & 269)
+        const BASE_27_00541 = [
             { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
             { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "अमन सिंह", father: "धर्मेन्द्र सिंह", address: "नि. ग्राम" },
@@ -1614,410 +1630,448 @@
             { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "गजेन्द्र सिंह", father: "बलभद्र उर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
-            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", tag: "dhananjay" },
             { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "नीलम सिंह", father: "धर्मेन्द्र सिंह", address: "नि. ग्राम" },
             { name: "बृजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
-            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", tag: "ranjan" },
             { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम", tag: "rinku" },
             { name: "विजेन्द्र", father: "बलभद्र उर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
             { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
             { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
-            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम", tag: "santosh" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि. ग्राम" },
             { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
         ];
 
-        const hissedars269 = base27Khata00541.map(p => ({
-            ...p,
-            share: "अनुमानित 1/27",
-            area: 0.004000 / 27
-        }));
+        const HOLDERS_1073 = BASE_27_00541.map(h => ({ ...h, share: "अनुमानित 1/27", ha: 0.008000 / 27 }));
+        const HOLDERS_269 = BASE_27_00541.map(h => ({ ...h, share: "अनुमानित 1/27", ha: 0.004000 / 27 }));
 
-        const hissedars1073 = base27Khata00541.map(p => ({
-            ...p,
-            share: "अनुमानित 1/27",
-            area: 0.008000 / 27
-        }));
-
-        // =====================================
-        // ALL 13 LAND GROUPS & 23 PLOTS DATA
-        // =====================================
-        const lands = [
-            {
-                label: "घर के पीछे का खेत",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "731",
-                        number: "731",
-                        totalArea: 0.866000,
-                        gataCode: "731",
-                        uniqueCode: "2032500731000012",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.433000, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.433000, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "ढाबा पर की जमीन",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "763",
-                        number: "763",
-                        totalArea: 0.486000,
-                        gataCode: "763",
-                        uniqueCode: "2032500763000012",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "अजय सिंह", father: "बंशराज सिंह", address: "बढ़ौना पोस्ट-फतेहगंज तहसील-सदर जिला-जौनपुर", share: "-", area: 0.067500 },
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "7/24", area: 0.141700, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "7/24", area: 0.141800, owner: "ranjan" },
-                            { name: "विजय कुमार सिंह", father: "बंशराज सिंह", address: "बढ़ौना कनकपुर, तहसील-सदर जिला जौनपुर", share: "-", area: 0.067500 },
-                            { name: "संजय सिंह", father: "बंशराज सिंह", address: "बढ़ौना पोस्ट-फतेहगंज, तहसील-सदर जिला-जौनपुर", share: "-", area: 0.067500 }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "17 वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "619",
-                        number: "619",
-                        totalArea: 0.028000,
-                        gataCode: "619मि0",
-                        uniqueCode: "2032500619200112",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "आनोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.009400 },
-                            { name: "प्रमोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.009300 },
-                            { name: "सरोज कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.009300 }
-                        ]
-                    },
-                    {
-                        label: "618",
-                        number: "618",
-                        totalArea: 0.006000,
-                        gataCode: "618मि0",
-                        uniqueCode: "2032500618200112",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "आनोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.002000 },
-                            { name: "प्रमोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.002000 },
-                            { name: "सरोज कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", area: 0.002000 }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "घर का बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "616 सतीश मास्टर के घर का बगीचा",
-                        number: "616",
-                        totalArea: 0.116000,
-                        gataCode: "616मि0",
-                        uniqueCode: "1383फ0616मि0 (2032500616200212)",
-                        year: "1383फ0",
-                        hissedars: hissedars616
-                    },
-                    {
-                        label: "620 घर के सामने का बगीचा",
-                        number: "620",
-                        totalArea: 0.109000,
-                        gataCode: "620मि0",
-                        uniqueCode: "1383फ0620मि0 (2032500620200212)",
-                        year: "1383फ0",
-                        hissedars: hissedars620
-                    },
-                    {
-                        label: "617 राज के नल के सामने घर का बगीचा का रोड है",
-                        number: "617",
-                        totalArea: 0.034000,
-                        gataCode: "617सं0",
-                        uniqueCode: "1383फ0617सं0 (2032500617200212)",
-                        year: "1383फ0",
-                        hissedars: hissedars617
-                    },
-                    {
-                        label: "621 घर के सामने पावदान का बगीचा",
-                        number: "621",
-                        totalArea: 0.002000,
-                        gataCode: "621/1185×",
-                        uniqueCode: "1383फ0621/1185× (2032500621300212)",
-                        year: "1383फ0",
-                        hissedars: hissedars621
-                    }
-                ]
-            },
-            {
-                label: "शंकर भगवान के मंदिर का बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "517 रेखा के स्कूल के बगल का",
-                        number: "517",
-                        totalArea: 0.043000,
-                        gataCode: "517मि0",
-                        uniqueCode: "1383फ0517मि0 (2032500517200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.021500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.021500, owner: "ranjan" }
-                        ]
-                    },
-                    {
-                        label: "518 प्राइमरी स्कूल वाला बगीचा",
-                        number: "518",
-                        totalArea: 0.021000,
-                        gataCode: "518मि0",
-                        uniqueCode: "1383फ0518मि0 (2032500518200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "ranjan" }
-                        ]
-                    },
-                    {
-                        label: "519",
-                        number: "519",
-                        totalArea: 0.004000,
-                        gataCode: "519मि0",
-                        uniqueCode: "1383फ0519मि0 (2032500519200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "ranjan" }
-                        ]
-                    },
-                    {
-                        label: "520",
-                        number: "520",
-                        totalArea: 0.004000,
-                        gataCode: "520मि0",
-                        uniqueCode: "1383फ0520मि0 (2032500520200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "कमलेश गिरी के घर के सामने वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "785",
-                        number: "785",
-                        totalArea: 0.006000,
-                        gataCode: "785मि00",
-                        uniqueCode: "1383फ0785मि00 (2032500785200412)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "विनयकुमार", father: "विजयबहादुर", address: "नि. ग्राम", share: "1/2", area: 0.003000 },
-                            { name: "संजयकुमार", father: "विजयबहादुर", address: "नि. ग्राम", share: "1/2", area: 0.003000 }
-                        ]
-                    },
-                    {
-                        label: "786",
-                        number: "786",
-                        totalArea: 0.007000,
-                        gataCode: "786मि0",
-                        uniqueCode: "1383फ0786मि0 (2032500786200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003500, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            // {
-            //     label: "तलिया वाला बगीचा",
-            //     location: "hurahuri",
-            //     plots: [
-            //         { label: "843", number: "843", totalArea: null, hissedars: [] }
-            //     ]
-            // },
-            {
-                label: "गांव में मोती मौर्य के घर वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "1073",
-                        number: "1073",
-                        totalArea: 0.008000,
-                        gataCode: "1073",
-                        uniqueCode: "खाता सं0 00541",
-                        year: "1426-1431फ0",
-                        estimatedShare: true,
-                        hissedars: hissedars1073
-                    },
-                    {
-                        label: "1077 कोट बांस का",
-                        number: "1077",
-                        totalArea: 0.035000,
-                        gataCode: "1077सं0",
-                        uniqueCode: "1383फ01077सं0 (2032501077200212)",
-                        year: "1383फ0",
-                        hissedars: hissedars1077
-                    }
-                ]
-            },
-            {
-                label: "गांव में पुराने घर वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "801 रम्भा के घर के सामने",
-                        number: "801",
-                        totalArea: 0.051000,
-                        gataCode: "801मि0",
-                        uniqueCode: "1383फ0801मि0 (2032500801200212)",
-                        year: "1383फ0",
-                        hissedars: hissedars801
-                    }
-                ]
-            },
-            {
-                label: "गांव में लोहार घर वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "411",
-                        number: "411",
-                        totalArea: 0.002000,
-                        gataCode: "411मि0",
-                        uniqueCode: "1383फ0411मि0 (2032500411200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001000, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001000, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "गांव में बनवासी हिरामणि घर वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "269",
-                        number: "269",
-                        totalArea: 0.004000,
-                        gataCode: "269",
-                        uniqueCode: "खाता सं0 00541",
-                        year: "1426-1431फ0",
-                        estimatedShare: true,
-                        hissedars: hissedars269,
-                        orders: [
-                            "1) 1430 फसली - आदेशानुसार नायब तहसीलदार पेसारा वाद सं0 T2017143658056 दिनांक 30-06-2023 को आदेश हुआ कि ग्राम हुरहुरी परगना व तहसील केराकत जिला जौनपुर के खतौनी वर्ष 1426 लगायत 1431 फसली के खाता संख्या 00541 में अंकित गाटा संख्या 620मि/0.109, 617सं0/0.034 हे0 भू0 राजस्व 60 ख से बिक्रेतागण अरूणकुमार व अरबिन्दकुमार पुत्रगण फतेहबहादुर शुभम सिंह पुत्र आनन्द व ज्ञानी देवी पत्नी आनन्द निवासी हुरहुरी हाल पता धरौरा का नाम उनके सम्पूर्ण अंश से खारिज होकर बैनामा दिनांक 31.12.2016 के आधार पर क्रेता इन्दू देवी पत्नी प्रमोद सिंह निवासी हुरहुरी परगना व तहसील केराकत जिला जौनपुर का नाम अन्य खातेदारों के नाम के साथ सहखातेदार बैदार संक्रमणीय भूमिधर दर्ज हो। र0 का0",
-                            "2) आदेश राजस्व निरीक्षक कस्बा केराकत"
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "रोड पर ढाबे के बगल वाली जमीन (स्थिति स्पष्ट नहीं)",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "547",
-                        number: "547",
-                        totalArea: 0.003000,
-                        gataCode: "547मि0",
-                        uniqueCode: "1383फ0547मि0 (2032500547200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001500, owner: "ranjan" }
-                        ]
-                    },
-                    {
-                        label: "548",
-                        number: "548",
-                        totalArea: 0.006000,
-                        gataCode: "548मि0",
-                        uniqueCode: "1383फ0548मि0 (2032500548200312)",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003000, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003000, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "खेपत पुर",
-                location: "khepatPur",
-                plots: [
-                    {
-                        label: "14",
-                        number: "14",
-                        totalArea: 0.227000,
-                        gataCode: "14",
-                        uniqueCode: "2032050014000012",
-                        year: "1375फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यनाथ", address: "नि. ग्राम", share: "1/2", area: 0.113500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यनाथ", address: "नि. ग्राम", share: "1/2", area: 0.113500, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            }
+        const ORDERS_269 = [
+            "1) 1430 फसली - आदेशानुसार नायब तहसीलदार पेसारा वाद सं0 T2017143658056 दिनांक 30-06-2023 को आदेश हुआ कि ग्राम हुरहुरी परगना व तहसील केराकत जिला जौनपुर के खतौनी वर्ष 1426 लगायत 1431 फसली के खाता संख्या 00541 में अंकित गाटा संख्या 620मि/0.109, 617सं0/0.034 हे0 भू0 राजस्व 60 ख से बिक्रेतागण अरूणकुमार व अरबिन्दकुमार पुत्रगण फतेहबहादुर शुभम सिंह पुत्र आनन्द व ज्ञानी देवी पत्नी आनन्द निवासी हुरहुरी हाल पता धरौरा का नाम उनके सम्पूर्ण अंश से खारिज होकर बैनामा दिनांक 31.12.2016 के आधार पर क्रेता इन्दू देवी पत्नी प्रमोद सिंह निवासी हुरहुरी परगना व तहसील केराकत जिला जौनपुर का नाम अन्य खातेदारों के नाम के साथ सहखातेदार बैदार संक्रमणीय भूमिधर दर्ज हो। र0 का0",
+            "2) आदेश राजस्व निरीक्षक कस्बा केराकत"
         ];
 
-        // =====================================
-        // HELPER: SHARE CALCULATIONS
-        // =====================================
-        function getPlotOwnerShares(plot) {
-            let dhananjay = 0;
-            let ranjan = 0;
-            if (Array.isArray(plot.hissedars)) {
-                plot.hissedars.forEach(h => {
-                    const isD = h.owner === "dhananjay" || (h.name && h.name.includes("धनन्जय"));
-                    const isR = h.owner === "ranjan" || (h.name && h.name.includes("रंजन"));
-                    if (isD) dhananjay += (h.area || 0);
-                    if (isR) ranjan += (h.area || 0);
-                });
+        // =========================================================
+        // COMPLETE DATASETS FOR BOTH OWNER GROUPS
+        // =========================================================
+        const PROFILES = {
+            dhananjay_ranjan: {
+                id: "dhananjay_ranjan",
+                name: "धनन्जय + रंजन",
+                member1: { tag: "dhananjay", label: "धनन्जय" },
+                member2: { tag: "ranjan", label: "रंजन" },
+                themeColor: "#15803d",
+                lands: [
+                    {
+                        label: "घर के पीछे का खेत",
+                        location: "hurahuri",
+                        categories: ["khet"],
+                        plots: [
+                            {
+                                label: "731", number: "731", unique: "1383फ0731 (2032500731000012)", year: "1383फ0", totalHa: 0.866000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.433000, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.433000, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "ढाबा पर की जमीन",
+                        location: "hurahuri",
+                        categories: ["road", "khet"],
+                        plots: [
+                            {
+                                label: "763", number: "763", unique: "1383फ0763 (2032500763000012)", year: "1383फ0", totalHa: 0.486000,
+                                holders: [
+                                    { name: "अजय सिंह", father: "बंशराज सिंह", address: "बढ़ौना पोस्ट-फतेहगंज तहसील-सदर जिला-जौनपुर", share: "-", ha: 0.067500 },
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "7/24", ha: 0.141700, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "7/24", ha: 0.141800, tag: "ranjan" },
+                                    { name: "विजय कुमार सिंह", father: "बंशराज सिंह", address: "बढ़ौना कनकपुर, तहसील-सदर जिला जौनपुर", share: "-", ha: 0.067500 },
+                                    { name: "संजय सिंह", father: "बंशराज सिंह", address: "बढ़ौना पोस्ट-फतेहगंज, तहसील-सदर जिला-जौनपुर", share: "-", ha: 0.067500 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "17 वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "619 (619मि0)", number: "619", unique: "1383फ0619मि0 (2032500619200112)", year: "1383फ0", totalHa: 0.028000,
+                                holders: [
+                                    { name: "आनोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.009400 },
+                                    { name: "प्रमोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.009300 },
+                                    { name: "सरेाज कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.009300 }
+                                ]
+                            },
+                            {
+                                label: "618 (618मि0)", number: "618", unique: "1383फ0618मि0 (2032500618200112)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "आनोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.002000 },
+                                    { name: "प्रमोद कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.002000 },
+                                    { name: "सरेाज कुमार", father: "मुसाफिर", address: "नि. ग्राम", share: "1/3", ha: 0.002000 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "घर का बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha", "road"],
+                        plots: [
+                            { label: "616 सतीश मास्टर के घर का बगीचा", number: "616", categories: ["bagicha"], unique: "1383फ0616मि0 (2032500616200212)", year: "1383फ0", totalHa: 0.116000, holders: HOLDERS_616 },
+                            { label: "620 घर के सामने का बगीचा", number: "620", categories: ["bagicha"], unique: "1383फ0620मि0 (2032500620200212)", year: "1383फ0", totalHa: 0.109000, holders: HOLDERS_620 },
+                            { label: "617 राज के नल के सामने घर का बगीचा का रोड है", number: "617", categories: ["bagicha", "road"], unique: "1383फ0617सं0 (2032500617200212)", year: "1383फ0", totalHa: 0.034000, holders: HOLDERS_617 },
+                            { label: "621 घर के सामने पावदान का बगीचा", number: "621", categories: ["bagicha"], unique: "1383फ0621/1185× (2032500621300212)", year: "1383फ0", totalHa: 0.002000, holders: HOLDERS_621_SHARED }
+                        ]
+                    },
+                    {
+                        label: "शंकर भगवान के मंदिर का बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "517 रेखा के स्कूल के बगल का", number: "517", unique: "1383फ0517मि0 (2032500517200312)", year: "1383फ0", totalHa: 0.043000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.021500, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.021500, tag: "ranjan" }
+                                ]
+                            },
+                            {
+                                label: "518 प्राइमरी स्कूल वाला बगीचा", number: "518", unique: "1383फ0518मि0 (2032500518200312)", year: "1383फ0", totalHa: 0.021000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.010500, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.010500, tag: "ranjan" }
+                                ]
+                            },
+                            {
+                                label: "519", number: "519", unique: "1383फ0519मि0 (2032500519200312)", year: "1383फ0", totalHa: 0.004000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.002000, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.002000, tag: "ranjan" }
+                                ]
+                            },
+                            {
+                                label: "520", number: "520", unique: "1383फ0520मि0 (2032500520200312)", year: "1383फ0", totalHa: 0.004000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.002000, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.002000, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "कमलेश गिरी के घर के सामने वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "785", number: "785", unique: "1383फ0785मि00 (2032500785200412)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "विनयकु मार", father: "विजयबहादुर", address: "नि. ग्राम", share: "1/2", ha: 0.003000 },
+                                    { name: "संजयकु मार", father: "विजयबहादुर", address: "नि. ग्राम", share: "1/2", ha: 0.003000 }
+                                ]
+                            },
+                            {
+                                label: "786", number: "786", unique: "1383फ0786मि0 (2032500786200312)", year: "1383फ0", totalHa: 0.007000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.003500, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.003500, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "गांव में मोती मौर्य के घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "1073", number: "1073", unique: "खाता सं0 00541", year: "1426-1431फ0", totalHa: 0.008000, holders: HOLDERS_1073 },
+                            { label: "1077 कोट बांस का", number: "1077", unique: "1383फ01077सं0 (2032501077200212)", year: "1383फ0", totalHa: 0.035000, holders: HOLDERS_1077 }
+                        ]
+                    },
+                    {
+                        label: "गांव में रम्भा के घर के सामने का",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "801 रम्भा के घर के सामने", number: "801", unique: "1383फ0801मि0 (2032500801200212)", year: "1383फ0", totalHa: 0.051000, holders: HOLDERS_801 }
+                        ]
+                    },
+                    {
+                        label: "गांव में लोहार घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "411", number: "411", unique: "1383फ0411मि0 (2032500411200312)", year: "1383फ0", totalHa: 0.002000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.001000, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.001000, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "गांव में बनवासी हिरामणि घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "269", number: "269", unique: "खाता सं0 00541", year: "1426-1431फ0", totalHa: 0.004000, holders: HOLDERS_269, orders: ORDERS_269 }
+                        ]
+                    },
+                    {
+                        label: "रोड पर ढाबे के बगल वाली जमीन (स्थिति स्पष्ट नहीं)",
+                        location: "hurahuri",
+                        categories: ["road"],
+                        plots: [
+                            {
+                                label: "547", number: "547", unique: "1383फ0547मि0 (2032500547200312)", year: "1383फ0", totalHa: 0.003000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.001500, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.001500, tag: "ranjan" }
+                                ]
+                            },
+                            {
+                                label: "548", number: "548", unique: "1383फ0548मि0 (2032500548200312)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.003000, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", ha: 0.003000, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "खेपत पुर",
+                        location: "khepatPur",
+                        categories: ["khet"],
+                        plots: [
+                            {
+                                label: "14", number: "14", unique: "1375फ014 (2032050014000012)", year: "1375फ0", totalHa: 0.227000,
+                                holders: [
+                                    { name: "धनन्जय", father: "सूर्यनाथ", address: "नि. ग्राम", share: "1/2", ha: 0.113500, tag: "dhananjay" },
+                                    { name: "रंजन", father: "सूर्यनाथ", address: "नि. ग्राम", share: "1/2", ha: 0.113500, tag: "ranjan" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            },
+
+            rinku_santosh: {
+                id: "rinku_santosh",
+                name: "रिंकू सिंह + सन्तोष कुमार सिंह",
+                member1: { tag: "rinku", label: "रिंकू सिंह" },
+                member2: { tag: "santosh", label: "सन्तोष कुमार सिंह" },
+                themeColor: "#1d4ed8",
+                lands: [
+                    {
+                        label: "ढाबा पर की जमीन",
+                        location: "hurahuri",
+                        categories: ["road", "khet"],
+                        plots: [
+                            {
+                                label: "762 (762-)", number: "762", unique: "1383फ0762- (2032500762200112)", year: "1383फ0", totalHa: 0.470000,
+                                holders: [
+                                    { name: "रिन्कू सिंह", father: "संतोष", address: "नि.ग्राम", share: "1/2", ha: 0.235000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.235000, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "घर का बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha", "road"],
+                        plots: [
+                            {
+                                label: "621 घर के सामने पावदान का बगीचा (मुख्य खाता)", number: "621", categories: ["bagicha"],
+                                unique: "1383फ0621 (2032500621000012)", year: "1383फ0", totalHa: 0.845000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.422500, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.422500, tag: "santosh" }
+                                ]
+                            },
+                            { label: "616 सतीश मास्टर के घर का बगीचा", number: "616", categories: ["bagicha"], unique: "1383फ0616मि0 (2032500616200212)", year: "1383फ0", totalHa: 0.116000, holders: HOLDERS_616 },
+                            { label: "620 घर के सामने का बगीचा", number: "620", categories: ["bagicha"], unique: "1383फ0620मि0 (2032500620200212)", year: "1383फ0", totalHa: 0.109000, holders: HOLDERS_620 },
+                            { label: "617 राज के नल के सामने घर का बगीचा का रोड है", number: "617", categories: ["bagicha", "road"], unique: "1383फ0617सं0 (2032500617200212)", year: "1383फ0", totalHa: 0.034000, holders: HOLDERS_617 },
+                            { label: "621/1185× घर के सामने पावदान का बगीचा (संयुक्त)", number: "621", categories: ["bagicha"], unique: "1383फ0621/1185× (2032500621300212)", year: "1383फ0", totalHa: 0.002000, holders: HOLDERS_621_SHARED }
+                        ]
+                    },
+                    {
+                        label: "शंकर भगवान के मंदिर का बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "517 रेखा के स्कूल के बगल का", number: "517", unique: "1383फ0517मि0 (2032500517200512)", year: "1383फ0", totalHa: 0.043000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.021500, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.021500, tag: "santosh" }
+                                ]
+                            },
+                            {
+                                label: "518 प्राइमरी स्कूल वाला बगीचा", number: "518", unique: "1383फ0518मि0 (2032500518200512)", year: "1383फ0", totalHa: 0.021000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.010500, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.010500, tag: "santosh" }
+                                ]
+                            },
+                            {
+                                label: "519", number: "519", unique: "1383फ0519मि0 (2032500519200512)", year: "1383फ0", totalHa: 0.004000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.002000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.002000, tag: "santosh" }
+                                ]
+                            },
+                            {
+                                label: "520", number: "520", unique: "1383फ0520मि0 (2032500520200512)", year: "1383फ0", totalHa: 0.004000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.002000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.002000, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "कमलेश गिरी के घर के सामने वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "785", number: "785", unique: "1383फ0785मि0 (2032500785200512)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "santosh" }
+                                ]
+                            },
+                            {
+                                label: "786", number: "786", unique: "1383फ0786मि0 (2032500786200512)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "गांव में मोती मौर्य के घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "1073", number: "1073", unique: "खाता सं0 00541", year: "1426-1431फ0", totalHa: 0.008000, holders: HOLDERS_1073 },
+                            { label: "1077 कोट बांस का", number: "1077", unique: "1383फ01077सं0 (2032501077200212)", year: "1383फ0", totalHa: 0.035000, holders: HOLDERS_1077 }
+                        ]
+                    },
+                    {
+                        label: "गांव में रम्भा के घर के सामने का",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "801 रम्भा के घर के सामने", number: "801", unique: "1383फ0801मि0 (2032500801200212)", year: "1383फ0", totalHa: 0.051000, holders: HOLDERS_801 }
+                        ]
+                    },
+                    {
+                        label: "गांव में लोहार घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            {
+                                label: "411", number: "411", unique: "1383फ0411मि0 (2032500411200512)", year: "1383फ0", totalHa: 0.003000,
+                                holders: [
+                                    { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम", share: "1/2", ha: 0.001500, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.001500, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "गांव में बनवासी हिरामणि घर वाला बगीचा",
+                        location: "hurahuri",
+                        categories: ["bagicha"],
+                        plots: [
+                            { label: "269", number: "269", unique: "खाता सं0 00541", year: "1426-1431फ0", totalHa: 0.004000, holders: HOLDERS_269, orders: ORDERS_269 }
+                        ]
+                    },
+                    {
+                        label: "रोड पर ढाबे के बगल वाली जमीन (स्थिति स्पष्ट नहीं)",
+                        location: "hurahuri",
+                        categories: ["road"],
+                        plots: [
+                            {
+                                label: "547 (547मि0)", number: "547", unique: "1383फ0547मि0 (2032500547200512)", year: "1383फ0", totalHa: 0.002000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.001000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.001000, tag: "santosh" }
+                                ]
+                            },
+                            {
+                                label: "548 (548मि0)", number: "548", unique: "1383फ0548मि0 (2032500548200512)", year: "1383फ0", totalHa: 0.006000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "नि.ग्राम", share: "1/2", ha: 0.003000, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        label: "खेपत पुर",
+                        location: "khepatPur",
+                        categories: ["khet"],
+                        plots: [
+                            {
+                                label: "44", number: "44", unique: "1409फ044 (2032050044000012)", year: "1409फ0", totalHa: 0.223000,
+                                holders: [
+                                    { name: "रिंकू सिंह", father: "सन्तोष", address: "हुरहुरी", share: "1/2", ha: 0.111500, tag: "rinku" },
+                                    { name: "सन्तोष कुमार सिंह", father: "श्रीभान सिंह", address: "हुरहुरी", share: "1/2", ha: 0.111500, tag: "santosh" }
+                                ]
+                            }
+                        ]
+                    }
+                ]
             }
-            return { dhananjay, ranjan, combined: dhananjay + ranjan };
-        }
+        };
 
-        function getLandSummary(land) {
-            let totalHa = 0;
-            let ourShareHa = 0;
-            let hasAnyData = false;
-
-            land.plots.forEach(plot => {
-                if (plot.totalArea !== null && plot.totalArea !== undefined) {
-                    hasAnyData = true;
-                    totalHa += plot.totalArea;
-                    ourShareHa += getPlotOwnerShares(plot).combined;
-                }
+        // =========================================================
+        // SHARE CALCULATION HELPERS
+        // =========================================================
+        function getPlotGroupShares(plot, profile) {
+            let m1 = 0, m2 = 0;
+            (plot.holders || []).forEach(h => {
+                if (h.tag === profile.member1.tag) m1 += (h.ha || 0);
+                if (h.tag === profile.member2.tag) m2 += (h.ha || 0);
             });
-
-            return { totalHa, ourShareHa, hasAnyData };
+            return { m1, m2, total: m1 + m2 };
         }
 
-        // =====================================
-        // APP STATE & DOM REFERENCES
-        // =====================================
-        let activeFilter = "all";
+        function computeProfileTotals(profileId) {
+            const p = PROFILES[profileId];
+            let m1 = 0, m2 = 0, plotCount = 0;
+            p.lands.forEach(land => {
+                land.plots.forEach(plot => {
+                    plotCount++;
+                    const s = getPlotGroupShares(plot, p);
+                    m1 += s.m1;
+                    m2 += s.m2;
+                });
+            });
+            return { m1, m2, total: m1 + m2, plotCount };
+        }
+
+        // =========================================================
+        // STATE & DOM ELEMENTS
+        // =========================================================
+        let activeProfileId = "dhananjay_ranjan";
+        let activeVillage = "all";
+        let activeCategory = "all";
         let allExpanded = false;
         let currentModalPlot = null;
         let toastTimer = null;
@@ -2026,11 +2080,13 @@
         const searchInput = document.getElementById("searchInput");
         const clearSearchBtn = document.getElementById("clearSearchBtn");
         const noResult = document.getElementById("noResult");
+        const resultCountBadge = document.getElementById("resultCountBadge");
         const expandAllBtn = document.getElementById("expandAllBtn");
         const expandAllText = document.getElementById("expandAllText");
         const themeToggle = document.getElementById("themeToggle");
+        const headerGroupBadge = document.getElementById("headerGroupBadge");
+        const metaThemeColor = document.getElementById("metaThemeColor");
         const toastEl = document.getElementById("toast");
-        const toastMessage = document.getElementById("toastMessage");
 
         // Modal Elements
         const hissedarModal = document.getElementById("hissedarModal");
@@ -2042,29 +2098,15 @@
         const modalSearchInput = document.getElementById("modalSearchInput");
         const modalBody = document.getElementById("modalBody");
 
-        // Inline SVG Icons
         const ICONS = {
             sun: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`,
             moon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-            chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
-            pin: `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
-            users: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-            copy: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
-            map: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>`,
-            doc: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+            chevron: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`
         };
 
-        // =====================================
-        // THEME MANAGEMENT
-        // =====================================
-        function initTheme() {
-            let savedTheme = "light";
-            try {
-                savedTheme = localStorage.getItem("meri_jameen_theme") || "light";
-            } catch (e) {}
-            applyTheme(savedTheme);
-        }
-
+        // =========================================================
+        // THEME & PROFILE SWITCHING
+        // =========================================================
         function applyTheme(theme) {
             if (theme === "dark") {
                 document.documentElement.setAttribute("data-theme", "dark");
@@ -2073,165 +2115,316 @@
                 document.documentElement.removeAttribute("data-theme");
                 themeToggle.innerHTML = ICONS.moon;
             }
-            try {
-                localStorage.setItem("meri_jameen_theme", theme);
-            } catch (e) {}
+            try { localStorage.setItem("meri_jameen_theme", theme); } catch (e) {}
         }
 
-        themeToggle.addEventListener("click", () => {
-            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-            applyTheme(isDark ? "light" : "dark");
-        });
+        function switchProfile(profileId) {
+            activeProfileId = profileId;
+            const profile = PROFILES[profileId];
 
-        // =====================================
-        // TOAST & CLIPBOARD COPY
-        // =====================================
+            document.documentElement.setAttribute("data-profile", profileId);
+            if (metaThemeColor) metaThemeColor.setAttribute("content", profile.themeColor);
+            headerGroupBadge.textContent = "सक्रिय: " + profile.name;
+
+            document.getElementById("card_dhananjay_ranjan").classList.toggle("is-active", profileId === "dhananjay_ranjan");
+            document.getElementById("card_rinku_santosh").classList.toggle("is-active", profileId === "rinku_santosh");
+            document.getElementById("badge_dhananjay_ranjan").textContent = profileId === "dhananjay_ranjan" ? "✓ सक्रिय" : "देखें";
+            document.getElementById("badge_rinku_santosh").textContent = profileId === "rinku_santosh" ? "✓ सक्रिय" : "देखें";
+
+            renderLands();
+        }
+
+        function populateSwitcherCards() {
+            const dr = computeProfileTotals("dhananjay_ranjan");
+            const drU = convertHa(dr.total);
+            document.getElementById("dr_bigha").textContent = drU.bigha;
+            document.getElementById("dr_biswa").textContent = drU.biswa;
+            document.getElementById("dr_dismil").textContent = drU.dismil;
+            document.getElementById("dr_ha").textContent = `${drU.ha} हे०`;
+            document.getElementById("dr_plots").textContent = `${dr.plotCount} गाटा`;
+            document.getElementById("dr_p1").textContent = fmtCompact(dr.m1);
+            document.getElementById("dr_p2").textContent = fmtCompact(dr.m2);
+
+            const rs = computeProfileTotals("rinku_santosh");
+            const rsU = convertHa(rs.total);
+            document.getElementById("rs_bigha").textContent = rsU.bigha;
+            document.getElementById("rs_biswa").textContent = rsU.biswa;
+            document.getElementById("rs_dismil").textContent = rsU.dismil;
+            document.getElementById("rs_ha").textContent = `${rsU.ha} हे०`;
+            document.getElementById("rs_plots").textContent = `${rs.plotCount} गाटा`;
+            document.getElementById("rs_p1").textContent = fmtCompact(rs.m1);
+            document.getElementById("rs_p2").textContent = fmtCompact(rs.m2);
+        }
+
+        // =========================================================
+        // TOAST & CLIPBOARD COPY (IFRAME / APK SAFE)
+        // =========================================================
         function showToast(msg) {
-            toastMessage.textContent = msg;
+            toastEl.textContent = "✓ " + msg;
             toastEl.classList.add("show");
             if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toastEl.classList.remove("show");
-            }, 2200);
+            toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
         }
 
-        function copyPlotNumber(numberText) {
+        function copyText(text) {
             try {
-                const tempInput = document.createElement("textarea");
-                tempInput.value = numberText;
-                tempInput.style.position = "fixed";
-                tempInput.style.opacity = "0";
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                tempInput.setSelectionRange(0, 99999);
-                const copied = document.execCommand("copy");
-                document.body.removeChild(tempInput);
-                if (copied) {
-                    showToast("गाटा संख्या " + numberText + " कॉपी हो गई!");
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, 99999);
+                const ok = document.execCommand("copy");
+                document.body.removeChild(ta);
+                if (ok) {
+                    showToast("गाटा संख्या " + text + " कॉपी हो गई!");
                     return;
                 }
-            } catch (err) {}
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(numberText)
-                    .then(() => showToast("गाटा संख्या " + numberText + " कॉपी हो गई!"))
-                    .catch(() => showToast("कॉपी नहीं हो सका"));
-            } else {
-                showToast("कॉपी नहीं हो सका");
-            }
+            } catch (e) {}
+            showToast("कॉपी नहीं हो सका");
         }
 
-        // =====================================
-        // GRAND TOTAL & STATS CALCULATION
-        // =====================================
-        function updateGlobalStats() {
-            let totalPlotsCount = 0;
-            let allRecordedHa = 0;
-            let totalDhananjayHa = 0;
-            let totalRanjanHa = 0;
+        // =========================================================
+        // RENDER LANDS & PLOTS (LAND + PLOT LEVEL FILTERING)
+        // =========================================================
+        function renderLands() {
+            const profile = PROFILES[activeProfileId];
+            const q = searchInput.value.toLowerCase().trim();
+            clearSearchBtn.classList.toggle("visible", q.length > 0);
 
-            lands.forEach(land => {
-                totalPlotsCount += land.plots.length;
-                land.plots.forEach(plot => {
-                    if (plot.totalArea !== null && plot.totalArea !== undefined) {
-                        allRecordedHa += plot.totalArea;
-                        const shares = getPlotOwnerShares(plot);
-                        totalDhananjayHa += shares.dhananjay;
-                        totalRanjanHa += shares.ranjan;
+            landContainer.innerHTML = "";
+            let visibleLands = 0;
+            let visiblePlots = 0;
+
+            profile.lands.forEach(land => {
+                // 1. Village Filter
+                if (activeVillage !== "all" && land.location !== activeVillage) return;
+
+                // 2. Category + Search Filter at Plot & Land Level
+                const landCats = land.categories || [];
+                const landNameMatch = land.label.toLowerCase().includes(q) || (villageLabels[land.location] || "").toLowerCase().includes(q);
+
+                const matchingPlots = land.plots.filter(plot => {
+                    const plotCats = plot.categories || landCats;
+                    if (activeCategory !== "all" && !plotCats.includes(activeCategory)) {
+                        return false;
                     }
+                    if (q === "" || landNameMatch) return true;
+
+                    const plotMatch =
+                        plot.label.toLowerCase().includes(q) ||
+                        plot.number.toLowerCase().includes(q) ||
+                        (plot.unique && plot.unique.toLowerCase().includes(q));
+
+                    const holderMatch = (plot.holders || []).some(h =>
+                        h.name.toLowerCase().includes(q) ||
+                        (h.father && h.father.toLowerCase().includes(q))
+                    );
+
+                    return plotMatch || holderMatch;
                 });
+
+                if (matchingPlots.length === 0) return;
+                visibleLands++;
+                visiblePlots += matchingPlots.length;
+
+                // Compute Parent Totals based on matching plots
+                let parentTotalHa = 0;
+                let parentGroupHa = 0;
+                matchingPlots.forEach(pl => {
+                    parentTotalHa += (pl.totalHa || 0);
+                    parentGroupHa += getPlotGroupShares(pl, profile).total;
+                });
+
+                const card = document.createElement("div");
+                card.className = "land-card";
+                if (q !== "" || allExpanded || activeCategory !== "all") {
+                    card.classList.add("active");
+                }
+
+                // Category Badges HTML
+                const catBadgesHTML = landCats.map(c => {
+                    const m = categoryMeta[c];
+                    return m ? `<span class="badge ${m.cls}">${m.label}</span>` : "";
+                }).join("");
+
+                const header = document.createElement("div");
+                header.className = "land-header";
+                header.innerHTML = `
+                    <div class="land-header-top">
+                        <div class="land-info">
+                            <div class="badges-row">
+                                <span class="badge badge-village">📍 ${villageLabels[land.location]}</span>
+                                ${catBadgesHTML}
+                                <span class="badge badge-count">${matchingPlots.length} गाटा</span>
+                            </div>
+                            <div class="land-title">${land.label}</div>
+                        </div>
+                        <div class="chevron-box" aria-hidden="true">${ICONS.chevron}</div>
+                    </div>
+                    <div class="parent-metrics">
+                        <div class="metric-chip">
+                            <div class="metric-chip-lbl">कुल रकबा (${parentTotalHa.toFixed(4)} हे०)</div>
+                            <div class="metric-chip-val">${fmtCompact(parentTotalHa)}</div>
+                        </div>
+                        <div class="metric-chip ${parentGroupHa > 0 ? "is-share" : ""}">
+                            <div class="metric-chip-lbl">${profile.name} का हिस्सा</div>
+                            <div class="metric-chip-val">${parentGroupHa > 0 ? fmtCompact(parentGroupHa) : "0 (अन्य खातेदार)"}</div>
+                        </div>
+                    </div>
+                `;
+
+                header.addEventListener("click", () => card.classList.toggle("active"));
+
+                // Child Plots Container
+                const wrapper = document.createElement("div");
+                wrapper.className = "plots-wrapper";
+                const inner = document.createElement("div");
+                inner.className = "plots-inner";
+                const list = document.createElement("div");
+                list.className = "plots-list";
+
+                const baseUrl = locations[land.location];
+
+                matchingPlots.forEach(plot => {
+                    const tu = convertHa(plot.totalHa);
+                    const grpShare = getPlotGroupShares(plot, profile);
+                    const su = convertHa(grpShare.total);
+                    const hCount = (plot.holders || []).length;
+
+                    const plotCard = document.createElement("div");
+                    plotCard.className = "plot-card";
+                    plotCard.innerHTML = `
+                        <div class="plot-top">
+                            <div class="plot-title-wrap">
+                                <div class="plot-title">
+                                    <span class="plot-dot"></span>
+                                    <span>गाटा संख्या ${plot.label}</span>
+                                </div>
+                                <div class="plot-meta-line">
+                                    कोड: ${plot.unique || "-"} • वर्ष: ${plot.year || "-"}
+                                </div>
+                            </div>
+                            <button type="button" class="hissedar-btn">👥 हिस्सेदार (${hCount})</button>
+                        </div>
+
+                        <div class="area-box">
+                            <div class="area-box-head">
+                                <span>गाटे का कुल क्षेत्रफल</span>
+                                <span>${tu.ha} हे०</span>
+                            </div>
+                            <div class="mini-units">
+                                <div class="mini-cell"><div class="mini-val">${tu.bigha}</div><div class="mini-lbl">बीघा</div></div>
+                                <div class="mini-cell"><div class="mini-val">${tu.biswa}</div><div class="mini-lbl">बिस्वा</div></div>
+                                <div class="mini-cell"><div class="mini-val">${tu.dismil}</div><div class="mini-lbl">डिसमिल</div></div>
+                            </div>
+                        </div>
+
+                        ${grpShare.total > 0 ? `
+                            <div class="area-box share-box">
+                                <div class="area-box-head">
+                                    <span>${profile.name} का हिस्सा</span>
+                                    <span>${su.ha} हे०</span>
+                                </div>
+                                <div class="mini-units">
+                                    <div class="mini-cell"><div class="mini-val">${su.bigha}</div><div class="mini-lbl">बीघा</div></div>
+                                    <div class="mini-cell"><div class="mini-val">${su.biswa}</div><div class="mini-lbl">बिस्वा</div></div>
+                                    <div class="mini-cell"><div class="mini-val">${su.dismil}</div><div class="mini-lbl">डिसमिल</div></div>
+                                </div>
+                            </div>
+                        ` : `
+                            <div class="area-box">
+                                <div class="area-box-head" style="margin-bottom:0;">
+                                    <span>${profile.name} का हिस्सा</span>
+                                    <span>0 (अन्य खातेदार)</span>
+                                </div>
+                            </div>
+                        `}
+
+                        <div class="plot-actions">
+                            <a href="${baseUrl}plot/${encodeURIComponent(plot.number)}" target="_blank" rel="noopener noreferrer" class="act-btn btn-khasra">🗺️ खसरा देखें</a>
+                            <a href="${baseUrl}khatauni/${encodeURIComponent(plot.number)}" target="_blank" rel="noopener noreferrer" class="act-btn btn-khatauni">📄 खतौनी देखें</a>
+                            <button type="button" class="act-btn btn-copy" aria-label="गाटा संख्या ${plot.number} कॉपी करें">📋 कॉपी</button>
+                        </div>
+                    `;
+
+                    plotCard.querySelector(".hissedar-btn").addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        openModal(plot);
+                    });
+
+                    plotCard.querySelector(".btn-copy").addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        copyText(plot.number);
+                    });
+
+                    list.appendChild(plotCard);
+                });
+
+                inner.appendChild(list);
+                wrapper.appendChild(inner);
+                card.appendChild(header);
+                card.appendChild(wrapper);
+                landContainer.appendChild(card);
             });
 
-            const combinedHa = totalDhananjayHa + totalRanjanHa;
-            const combinedUnits = convertHectare(combinedHa);
-            const dUnits = convertHectare(totalDhananjayHa);
-            const rUnits = convertHectare(totalRanjanHa);
-            const allUnits = convertHectare(allRecordedHa);
-
-            // Hero Card
-            document.getElementById("heroBigha").textContent = combinedUnits.bigha;
-            document.getElementById("heroBiswa").textContent = combinedUnits.biswa;
-            document.getElementById("heroDismil").textContent = combinedUnits.dismil;
-            document.getElementById("heroTotalHectare").textContent = `${combinedUnits.hectare} हे०`;
-
-            document.getElementById("dhananjayStats").textContent = `${dUnits.bigha} बीघा ${dUnits.biswa} बिस्वा • ${dUnits.dismil} डिसमिल`;
-            document.getElementById("dhananjayHa").textContent = `${dUnits.hectare} हेक्टेयर`;
-
-            document.getElementById("ranjanStats").textContent = `${rUnits.bigha} बीघा ${rUnits.biswa} बिस्वा • ${rUnits.dismil} डिसमिल`;
-            document.getElementById("ranjanHa").textContent = `${rUnits.hectare} हेक्टेयर`;
-
-            // Secondary Cards
-            document.getElementById("allPlotsHa").textContent = `${allUnits.hectare} हे०`;
-            document.getElementById("allPlotsAreaText").textContent = `${allUnits.bigha} बीघा ${allUnits.biswa} बिस्वा | ${allUnits.dismil} डिसमिल`;
-            document.getElementById("totalLands").textContent = lands.length;
-            document.getElementById("totalPlots").textContent = totalPlotsCount;
+            resultCountBadge.innerHTML = `दिखा रहा है: <strong>${visibleLands}</strong> जमीनें (<strong>${visiblePlots}</strong> गाटा)`;
+            noResult.classList.toggle("visible", visibleLands === 0);
         }
 
-        // =====================================
+        // =========================================================
         // HISSEDAR MODAL LOGIC
-        // =====================================
-        function openHissedarModal(plot) {
+        // =========================================================
+        function openModal(plot) {
             currentModalPlot = plot;
-            const u = convertHectare(plot.totalArea || 0);
-
-            modalPlotTitle.textContent = `गाटा संख्या ${plot.label}`;
-            modalPlotMeta.innerHTML = `
-                ${plot.gataCode ? `<span>गाटा: ${plot.gataCode}</span>` : ""}
-                ${plot.uniqueCode ? `<span>• कोड: ${plot.uniqueCode}</span>` : ""}
-                ${plot.year ? `<span>• वर्ष: ${plot.year}</span>` : ""}
-            `;
-
+            const u = convertHa(plot.totalHa);
+            modalPlotTitle.textContent = "गाटा संख्या " + plot.label;
+            modalPlotMeta.textContent = `कोड: ${plot.unique || "-"} • वर्ष: ${plot.year || "-"}`;
             modalSummaryBar.innerHTML = `
                 <span>कुल: ${u.bigha} बीघा ${u.biswa} बिस्वा (${u.dismil} डिसमिल)</span>
-                <span>${u.hectare} हे० | ${plot.hissedars.length} हिस्सेदार</span>
+                <span>${u.ha} हे० | ${(plot.holders || []).length} हिस्सेदार</span>
             `;
 
             modalSearchInput.value = "";
-            modalSearchWrap.style.display = plot.hissedars.length > 4 ? "block" : "none";
-
-            renderModalHissedars("");
+            modalSearchWrap.style.display = (plot.holders || []).length > 4 ? "block" : "none";
+            renderModalHolders("");
             hissedarModal.classList.add("open");
             document.body.classList.add("modal-open");
         }
 
-        function renderModalHissedars(query) {
+        function renderModalHolders(query) {
             if (!currentModalPlot) return;
+            const profile = PROFILES[activeProfileId];
             const q = query.toLowerCase().trim();
             modalBody.innerHTML = "";
 
-            const list = currentModalPlot.hissedars || [];
             let shown = 0;
-
-            list.forEach((h, idx) => {
+            (currentModalPlot.holders || []).forEach((h, idx) => {
                 const match =
                     q === "" ||
                     h.name.toLowerCase().includes(q) ||
                     (h.father && h.father.toLowerCase().includes(q)) ||
                     (h.address && h.address.toLowerCase().includes(q));
-
                 if (!match) return;
                 shown++;
 
-                const isOur = h.owner === "dhananjay" || h.owner === "ranjan" || (h.name && (h.name.includes("धनन्जय") || h.name.includes("रंजन")));
-                const hu = convertHectare(h.area || 0);
+                const isActiveMember = h.tag === profile.member1.tag || h.tag === profile.member2.tag;
+                const hu = convertHa(h.ha);
 
                 const row = document.createElement("div");
-                row.className = "hissedar-row" + (isOur ? " is-owner" : "");
+                row.className = "holder-card" + (isActiveMember ? " is-highlighted" : "");
                 row.innerHTML = `
-                    <div class="hissedar-row-top">
-                        <div class="hissedar-name-wrap">
-                            <span class="hissedar-idx">${idx + 1}</span>
-                            <span class="hissedar-name">${h.name}</span>
-                            ${isOur ? `<span class="our-tag">हमारा हिस्सा</span>` : ""}
+                    <div class="holder-top">
+                        <div class="holder-name-group">
+                            <span class="holder-idx">${idx + 1}</span>
+                            <span class="holder-name">${h.name}</span>
+                            ${isActiveMember ? `<span class="active-tag">सक्रिय समूह</span>` : ""}
                         </div>
-                        <span class="share-frac-pill">अंश: ${h.share || "-"}</span>
+                        <span class="share-badge">अंश: ${h.share || "-"}</span>
                     </div>
-                    <div class="hissedar-sub">
-                        पिता/संरक्षक: <strong>${h.father || "-"}</strong> • पता: ${h.address || "-"}
-                    </div>
-                    <div class="hissedar-area-line">
-                        क्षेत्रफल: ${hu.bigha} बीघा ${hu.biswa} बिस्वा | ${hu.dismil} डिसमिल (${hu.hectare} हे०)
-                    </div>
+                    <div class="holder-sub">पिता/संरक्षक: <strong>${h.father || "-"}</strong> • पता: ${h.address || "-"}</div>
+                    <div class="holder-area">क्षेत्रफल: ${hu.bigha} बीघा ${hu.biswa} बिस्वा | ${hu.dismil} डिसमिल (${hu.ha} हे०)</div>
                 `;
                 modalBody.appendChild(row);
             });
@@ -2240,301 +2433,73 @@
                 modalBody.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted); font-size:13.5px;">कोई हिस्सेदार नहीं मिला।</div>`;
             }
 
-            // Orders section if present (e.g., Gata 269)
             if (Array.isArray(currentModalPlot.orders) && currentModalPlot.orders.length > 0 && q === "") {
-                const orderBox = document.createElement("div");
-                orderBox.className = "orders-box";
-                orderBox.innerHTML = `
-                    <div class="orders-title">आदेश विवरण</div>
-                    ${currentModalPlot.orders.map(o => `<div class="order-item">${o}</div>`).join("")}
+                const ob = document.createElement("div");
+                ob.className = "orders-box";
+                ob.innerHTML = `
+                    <div class="orders-title">📜 आदेश विवरण</div>
+                    ${currentModalPlot.orders.map(o => `<div class="order-line">${o}</div>`).join("")}
                 `;
-                modalBody.appendChild(orderBox);
+                modalBody.appendChild(ob);
             }
         }
 
-        function closeHissedarModal() {
+        function closeModal() {
             hissedarModal.classList.remove("open");
             document.body.classList.remove("modal-open");
             currentModalPlot = null;
         }
 
-        closeModalBtn.addEventListener("click", closeHissedarModal);
-        hissedarModal.addEventListener("click", (e) => {
-            if (e.target === hissedarModal) closeHissedarModal();
+        // =========================================================
+        // EVENT LISTENERS & INIT
+        // =========================================================
+        document.getElementById("card_dhananjay_ranjan").addEventListener("click", () => switchProfile("dhananjay_ranjan"));
+        document.getElementById("card_rinku_santosh").addEventListener("click", () => switchProfile("rinku_santosh"));
+
+        themeToggle.addEventListener("click", () => {
+            const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+            applyTheme(isDark ? "light" : "dark");
         });
-        modalSearchInput.addEventListener("input", (e) => {
-            renderModalHissedars(e.target.value);
-        });
 
-        // =====================================
-        // RENDER LAND CARDS & CHILD PLOTS
-        // =====================================
-        function renderLands() {
-            landContainer.innerHTML = "";
-            const searchValue = searchInput.value.toLowerCase().trim();
-            clearSearchBtn.classList.toggle("visible", searchValue.length > 0);
-
-            let visibleCount = 0;
-
-            lands.forEach(land => {
-                // Filter by village
-                if ((activeFilter === "hurahuri" || activeFilter === "khepatPur") && land.location !== activeFilter) {
-                    return;
-                }
-
-                const landNameMatches = land.label.toLowerCase().includes(searchValue);
-                const villageMatches = (villageNames[land.location] || "").toLowerCase().includes(searchValue);
-
-                const matchingPlots = land.plots.filter(plot => {
-                    // Filter by "ourShare"
-                    if (activeFilter === "ourShare") {
-                        if (getPlotOwnerShares(plot).combined <= 0) return false;
-                    }
-
-                    if (searchValue === "" || landNameMatches || villageMatches) return true;
-
-                    const plotMatch =
-                        plot.label.toLowerCase().includes(searchValue) ||
-                        plot.number.toLowerCase().includes(searchValue);
-
-                    const hissedarMatch = Array.isArray(plot.hissedars) && plot.hissedars.some(h =>
-                        h.name.toLowerCase().includes(searchValue) ||
-                        (h.father && h.father.toLowerCase().includes(searchValue))
-                    );
-
-                    return plotMatch || hissedarMatch;
-                });
-
-                if (matchingPlots.length === 0) return;
-                visibleCount++;
-
-                const summary = getLandSummary(land);
-                const card = document.createElement("div");
-                card.className = "land-card";
-
-                if (searchValue !== "" || allExpanded) {
-                    card.classList.add("active");
-                }
-
-                // Parent Summary Strip HTML
-                let summaryStripHTML = "";
-                if (!summary.hasAnyData) {
-                    summaryStripHTML = `
-                        <div class="parent-summary-strip">
-                            <div class="summary-pill pending-pill">खतौनी डेटा शेष</div>
-                        </div>
-                    `;
-                } else {
-                    const shareText = summary.ourShareHa > 0
-                        ? formatCompactArea(summary.ourShareHa)
-                        : "हिस्सा: 0 (अन्य खातेदार)";
-
-                    summaryStripHTML = `
-                        <div class="parent-summary-strip">
-                            <div class="summary-pill">
-                                <div class="summary-pill-lbl">कुल क्षेत्रफल</div>
-                                <div class="summary-pill-val">${formatCompactArea(summary.totalHa)}</div>
-                            </div>
-                            <div class="summary-pill ${summary.ourShareHa > 0 ? "our-share" : ""}">
-                                <div class="summary-pill-lbl">धनन्जय + रंजन का हिस्सा</div>
-                                <div class="summary-pill-val">${shareText}</div>
-                            </div>
-                        </div>
-                    `;
-                }
-
-                const header = document.createElement("div");
-                header.className = "land-header";
-                header.innerHTML = `
-                    <div class="land-header-top">
-                        <div class="land-info">
-                            <div class="land-badges">
-                                <span class="village-badge">${ICONS.pin} ${villageNames[land.location] || land.location}</span>
-                                <span class="plot-count-pill">${land.plots.length} गाटा</span>
-                            </div>
-                            <div class="land-title">${land.label}</div>
-                        </div>
-                        <div class="chevron-box" aria-hidden="true">${ICONS.chevron}</div>
-                    </div>
-                    ${summaryStripHTML}
-                `;
-
-                header.addEventListener("click", () => {
-                    card.classList.toggle("active");
-                });
-
-                // Child Plots Container
-                const plotsWrapper = document.createElement("div");
-                plotsWrapper.className = "plots-wrapper";
-
-                const plotsInner = document.createElement("div");
-                plotsInner.className = "plots-inner";
-
-                const plotsList = document.createElement("div");
-                plotsList.className = "plots-list";
-
-                const baseUrl = locations[land.location];
-
-                matchingPlots.forEach(plot => {
-                    const plotBox = document.createElement("div");
-                    plotBox.className = "plot-box";
-
-                    const khasraUrl = baseUrl + "plot/" + encodeURIComponent(plot.number);
-                    const khatauniUrl = baseUrl + "khatauni/" + encodeURIComponent(plot.number);
-                    const hasData = plot.totalArea !== null && plot.totalArea !== undefined;
-                    const hCount = Array.isArray(plot.hissedars) ? plot.hissedars.length : 0;
-
-                    let areaStripsHTML = "";
-                    if (!hasData) {
-                        areaStripsHTML = `<div class="pending-badge-box">खतौनी डेटा अभी दर्ज नहीं किया गया है</div>`;
-                    } else {
-                        const tu = convertHectare(plot.totalArea);
-                        const shares = getPlotOwnerShares(plot);
-                        const su = convertHectare(shares.combined);
-
-                        areaStripsHTML = `
-                            <div class="area-strip">
-                                <div class="area-strip-header">
-                                    <span>कुल जमीन</span>
-                                    <span>${tu.hectare} हे०</span>
-                                </div>
-                                <div class="mini-unit-grid">
-                                    <div class="mini-unit-cell">
-                                        <div class="mini-u-val">${tu.bigha}</div>
-                                        <div class="mini-u-lbl">बीघा</div>
-                                    </div>
-                                    <div class="mini-unit-cell">
-                                        <div class="mini-u-val">${tu.biswa}</div>
-                                        <div class="mini-u-lbl">बिस्वा</div>
-                                    </div>
-                                    <div class="mini-unit-cell">
-                                        <div class="mini-u-val">${tu.dismil}</div>
-                                        <div class="mini-u-lbl">डिसमिल</div>
-                                    </div>
-                                </div>
-                            </div>
-                            ${shares.combined > 0 ? `
-                                <div class="area-strip share-strip">
-                                    <div class="area-strip-header">
-                                        <span>धनन्जय + रंजन का हिस्सा</span>
-                                        <span>${su.hectare} हे०</span>
-                                    </div>
-                                    <div class="mini-unit-grid">
-                                        <div class="mini-unit-cell">
-                                            <div class="mini-u-val">${su.bigha}</div>
-                                            <div class="mini-u-lbl">बीघा</div>
-                                        </div>
-                                        <div class="mini-unit-cell">
-                                            <div class="mini-u-val">${su.biswa}</div>
-                                            <div class="mini-u-lbl">बिस्वा</div>
-                                        </div>
-                                        <div class="mini-unit-cell">
-                                            <div class="mini-u-val">${su.dismil}</div>
-                                            <div class="mini-u-lbl">डिसमिल</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            ` : `
-                                <div class="area-strip">
-                                    <div class="area-strip-header" style="margin-bottom:0;">
-                                        <span>धनन्जय + रंजन का हिस्सा</span>
-                                        <span>0 (अन्य खातेदार)</span>
-                                    </div>
-                                </div>
-                            `}
-                        `;
-                    }
-
-                    plotBox.innerHTML = `
-                        <div class="plot-header">
-                            <div class="plot-label-group">
-                                <span class="plot-dot" aria-hidden="true"></span>
-                                <span class="plot-title">गाटा संख्या ${plot.label}</span>
-                            </div>
-                            <div class="plot-top-actions">
-                                ${hCount > 0 ? `
-                                    <button type="button" class="hissedar-btn">
-                                        ${ICONS.users} ${hCount} हिस्सेदार देखें
-                                    </button>
-                                ` : ""}
-                                <button type="button" class="copy-btn" aria-label="गाटा संख्या ${plot.number} कॉपी करें">
-                                    ${ICONS.copy} कॉपी
-                                </button>
-                            </div>
-                        </div>
-                        ${areaStripsHTML}
-                        <div class="action-row">
-                            <a href="${khasraUrl}" target="_blank" rel="noopener noreferrer" class="action-btn btn-khasra">
-                                ${ICONS.map} खसरा देखें
-                            </a>
-                            <a href="${khatauniUrl}" target="_blank" rel="noopener noreferrer" class="action-btn btn-khatauni">
-                                ${ICONS.doc} खतौनी देखें
-                            </a>
-                        </div>
-                    `;
-
-                    // Attach Hissedar Modal Click
-                    const hBtn = plotBox.querySelector(".hissedar-btn");
-                    if (hBtn) {
-                        hBtn.addEventListener("click", (e) => {
-                            e.stopPropagation();
-                            openHissedarModal(plot);
-                        });
-                    }
-
-                    // Attach Copy Click
-                    const cBtn = plotBox.querySelector(".copy-btn");
-                    if (cBtn) {
-                        cBtn.addEventListener("click", (e) => {
-                            e.stopPropagation();
-                            copyPlotNumber(plot.number);
-                        });
-                    }
-
-                    plotsList.appendChild(plotBox);
-                });
-
-                plotsInner.appendChild(plotsList);
-                plotsWrapper.appendChild(plotsInner);
-                card.appendChild(header);
-                card.appendChild(plotsWrapper);
-                landContainer.appendChild(card);
-            });
-
-            noResult.classList.toggle("visible", visibleCount === 0);
-        }
-
-        // =====================================
-        // EVENT LISTENERS & INITIALIZATION
-        // =====================================
         searchInput.addEventListener("input", renderLands);
-
         clearSearchBtn.addEventListener("click", () => {
             searchInput.value = "";
             searchInput.focus();
             renderLands();
         });
 
-        document.querySelectorAll(".filter-chip").forEach(chip => {
-            chip.addEventListener("click", () => {
-                document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
-                chip.classList.add("active");
-                activeFilter = chip.getAttribute("data-filter");
+        document.querySelectorAll("[data-village]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("[data-village]").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeVillage = btn.getAttribute("data-village");
+                renderLands();
+            });
+        });
+
+        document.querySelectorAll("[data-category]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll("[data-category]").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeCategory = btn.getAttribute("data-category");
                 renderLands();
             });
         });
 
         expandAllBtn.addEventListener("click", () => {
             allExpanded = !allExpanded;
-            expandAllText.textContent = allExpanded ? "सभी बंद करें" : "सभी खोलें";
-            document.querySelectorAll(".land-card").forEach(card => {
-                card.classList.toggle("active", allExpanded);
-            });
+            expandAllText.textContent = allExpanded ? "▲ सभी बंद करें" : "▼ सभी खोलें";
+            document.querySelectorAll(".land-card").forEach(c => c.classList.toggle("active", allExpanded));
         });
 
-        initTheme();
-        updateGlobalStats();
-        renderLands();
+        closeModalBtn.addEventListener("click", closeModal);
+        hissedarModal.addEventListener("click", (e) => { if (e.target === hissedarModal) closeModal(); });
+        modalSearchInput.addEventListener("input", (e) => renderModalHolders(e.target.value));
+
+        // Boot App
+        try { applyTheme(localStorage.getItem("meri_jameen_theme") || "light"); } catch (e) { applyTheme("light"); }
+        populateSwitcherCards();
+        switchProfile("dhananjay_ranjan");
     </script>
 </body>
 </html>
