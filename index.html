@@ -1436,10 +1436,10 @@
         // =====================================
         // UP STANDARD LAND UNIT CONVERSION
         // 1 Hectare = 3.953686105 Pucca Bigha (1 Bigha = 20 Biswa)
-        // 1 Hectare = 247.10538147 Dismil (Decimal)
+        // 1 Hectare = 247.1053815 Dismil (Decimal)
         // =====================================
         const HECTARE_TO_BIGHA = 3.953686105;
-        const HECTARE_TO_DISMIL = 247.10538147;
+        const HECTARE_TO_DISMIL = 247.1053815;
 
         function convertHectare(hectare) {
             const safeHa = Math.max(0, Number(hectare) || 0);
@@ -1511,9 +1511,99 @@
             area: idx === 7 ? 0.001400 : 0.001600
         }));
 
-        // 27 Hissedars for Gata 269
-        const estArea269 = 0.004000 / 27;
-        const hissedars269 = [
+        // 27 Hissedars base list for Gata 616 & 621
+        const base27Hissedars616 = [
+            { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
+            { name: "अमन कुमार", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
+            { name: "अरविन्दकुमार", father: "फतेहबहादुर", address: "नि. ग्राम" },
+            { name: "अरूण कुमार", father: "फतेहबहादुर", address: "नि. ग्राम" },
+            { name: "इनराजी देवी", father: "स्व0बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "कुलदीप नावा0 उम्र 8वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
+            { name: "गजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "नीलम", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
+            { name: "बृजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "विजेंद्र", father: "भद्र सेन", address: "नि. ग्राम" },
+            { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
+            { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
+            { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
+            { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
+            { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
+        ];
+
+        const hissedars616 = base27Hissedars616.map((p, idx) => ({
+            ...p,
+            share: "1/27",
+            area: idx === 2 ? 0.004200 : 0.004300
+        }));
+
+        const zeroAreaIdx621 = new Set([0, 7, 11, 17, 18, 25, 26]);
+        const hissedars621 = base27Hissedars616.map((p, idx) => ({
+            ...p,
+            name: idx === 13 ? "बृजेन्द्रप्रताप" : p.name,
+            father: idx === 13 ? "बलभद्र ऊर्फ भद्रसेन" : (idx === 18 ? "भद्रसेन" : p.father),
+            address: idx === 13 ? "नि. ग्राम" : (idx === 18 ? "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" : p.address),
+            share: "1/26",
+            area: zeroAreaIdx621.has(idx) ? 0.000000 : 0.000100
+        }));
+
+        // 28 Hissedars base list for Gata 620 & 617
+        const base28Hissedars = [
+            { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
+            { name: "अमन कुमार", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
+            { name: "अरविन्दकुमार", father: "फतेहबहादुर", address: "नि. ग्राम" },
+            { name: "अरूण कुमार", father: "फतेहबहादुर", address: "नि. ग्राम" },
+            { name: "इनराजी देवी", father: "स्व0बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "इन्दू देवी", father: "प्रमोद सिंह", address: "हुरहुरी" },
+            { name: "कुलदीप नावा0 उम्र 8वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
+            { name: "गजेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "गजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "ज्ञानी देवी", father: "आनन्द", address: "नि.ग्राम" },
+            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", owner: "dhananjay" },
+            { name: "नीलम", father: "धर्मेन्द्र कुमार", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "नीलम देवी", father: "स्व0धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
+            { name: "बृजेन्द्रप्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "मालती", father: "अशोक", address: "नि. ग्राम" },
+            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", owner: "ranjan" },
+            { name: "रविन्द्र कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
+            { name: "रिन्कू देवी", father: "सन्तोष कुमार", address: "नि.ग्राम" },
+            { name: "विजेंद्र", father: "भद्र सेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "विनयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
+            { name: "शशांक नावा0 उम्र 5वर्ष", father: "अशोक संर0मालती", address: "नि. ग्राम" },
+            { name: "शुभम", father: "आनन्द", address: "नि.ग्राम" },
+            { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
+            { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
+            { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि हुरहुरी परगना व तहसील केराकत जिला जौनपुर" },
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
+        ];
+
+        const hissedars620 = base28Hissedars.map((p, idx) => ({
+            ...p,
+            share: "1/28",
+            area: idx === 6 ? 0.003700 : 0.003900
+        }));
+
+        const hissedars617 = base28Hissedars.map((p, idx) => ({
+            ...p,
+            share: "1/28",
+            area: idx === 5 ? 0.001600 : 0.001200
+        }));
+
+        // 27 Hissedars base list for Gata 269 & 1073 (Khata 00541)
+        const base27Khata00541 = [
             { name: "अंकित कुमार", father: "संजीव कुमार", address: "नि.ग्राम" },
             { name: "अमनकुमार", father: "धर्मेन्द्रप्रताप", address: "नि. ग्राम" },
             { name: "अमन सिंह", father: "धर्मेन्द्र सिंह", address: "नि. ग्राम" },
@@ -1539,12 +1629,24 @@
             { name: "संजयकुमार", father: "विजयकुमार", address: "नि. ग्राम" },
             { name: "सतीश कुमार", father: "जंगबहादुर", address: "नि.ग्राम" },
             { name: "सन्तोष कुमार", father: "श्रीभान", address: "नि.ग्राम" },
-            { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" },
-            { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि. ग्राम" }
-        ].map(p => ({ ...p, share: "अनुमानित 1/27", area: estArea269 }));
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र उर्फ भद्रसेन", address: "नि. ग्राम" },
+            { name: "सुरेन्द्र प्रताप", father: "बलभद्र ऊर्फ भद्रसेन", address: "नि. ग्राम" }
+        ];
+
+        const hissedars269 = base27Khata00541.map(p => ({
+            ...p,
+            share: "अनुमानित 1/27",
+            area: 0.004000 / 27
+        }));
+
+        const hissedars1073 = base27Khata00541.map(p => ({
+            ...p,
+            share: "अनुमानित 1/27",
+            area: 0.008000 / 27
+        }));
 
         // =====================================
-        // ALL 14 LAND GROUPS & 23 PLOTS DATA
+        // ALL 13 LAND GROUPS & 23 PLOTS DATA
         // =====================================
         const lands = [
             {
@@ -1622,10 +1724,42 @@
                 label: "घर का बगीचा",
                 location: "hurahuri",
                 plots: [
-                    { label: "616 सतीश मास्टर के घर का बगीचा", number: "616", totalArea: null, hissedars: [] },
-                    { label: "620 घर के सामने का बगीचा", number: "620", totalArea: null, hissedars: [] },
-                    { label: "617 राज के नल के सामने घर का बगीचा", number: "617", totalArea: null, hissedars: [] },
-                    { label: "621 घर का बगीचा", number: "621", totalArea: null, hissedars: [] }
+                    {
+                        label: "616 सतीश मास्टर के घर का बगीचा",
+                        number: "616",
+                        totalArea: 0.116000,
+                        gataCode: "616मि0",
+                        uniqueCode: "1383फ0616मि0 (2032500616200212)",
+                        year: "1383फ0",
+                        hissedars: hissedars616
+                    },
+                    {
+                        label: "620 घर के सामने का बगीचा",
+                        number: "620",
+                        totalArea: 0.109000,
+                        gataCode: "620मि0",
+                        uniqueCode: "1383फ0620मि0 (2032500620200212)",
+                        year: "1383फ0",
+                        hissedars: hissedars620
+                    },
+                    {
+                        label: "617 राज के नल के सामने घर का बगीचा का रोड है",
+                        number: "617",
+                        totalArea: 0.034000,
+                        gataCode: "617सं0",
+                        uniqueCode: "1383फ0617सं0 (2032500617200212)",
+                        year: "1383फ0",
+                        hissedars: hissedars617
+                    },
+                    {
+                        label: "621 घर के सामने पावदान का बगीचा",
+                        number: "621",
+                        totalArea: 0.002000,
+                        gataCode: "621/1185×",
+                        uniqueCode: "1383फ0621/1185× (2032500621300212)",
+                        year: "1383फ0",
+                        hissedars: hissedars621
+                    }
                 ]
             },
             {
@@ -1633,11 +1767,11 @@
                 location: "hurahuri",
                 plots: [
                     {
-                        label: "517",
+                        label: "517 रेखा के स्कूल के बगल का",
                         number: "517",
                         totalArea: 0.043000,
                         gataCode: "517मि0",
-                        uniqueCode: "2032500517200312",
+                        uniqueCode: "1383फ0517मि0 (2032500517200312)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.021500, owner: "dhananjay" },
@@ -1645,11 +1779,23 @@
                         ]
                     },
                     {
+                        label: "518 प्राइमरी स्कूल वाला बगीचा",
+                        number: "518",
+                        totalArea: 0.021000,
+                        gataCode: "518मि0",
+                        uniqueCode: "1383फ0518मि0 (2032500518200312)",
+                        year: "1383फ0",
+                        hissedars: [
+                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "dhananjay" },
+                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "ranjan" }
+                        ]
+                    },
+                    {
                         label: "519",
                         number: "519",
                         totalArea: 0.004000,
                         gataCode: "519मि0",
-                        uniqueCode: "2032500519200312",
+                        uniqueCode: "1383फ0519मि0 (2032500519200312)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "dhananjay" },
@@ -1661,7 +1807,7 @@
                         number: "520",
                         totalArea: 0.004000,
                         gataCode: "520मि0",
-                        uniqueCode: "2032500520200312",
+                        uniqueCode: "1383फ0520मि0 (2032500520200312)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.002000, owner: "dhananjay" },
@@ -1679,7 +1825,7 @@
                         number: "785",
                         totalArea: 0.006000,
                         gataCode: "785मि00",
-                        uniqueCode: "2032500785200412",
+                        uniqueCode: "1383फ0785मि00 (2032500785200412)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "विनयकुमार", father: "विजयबहादुर", address: "नि. ग्राम", share: "1/2", area: 0.003000 },
@@ -1691,29 +1837,11 @@
                         number: "786",
                         totalArea: 0.007000,
                         gataCode: "786मि0",
-                        uniqueCode: "2032500786200312",
+                        uniqueCode: "1383फ0786मि0 (2032500786200312)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003500, owner: "dhananjay" },
                             { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003500, owner: "ranjan" }
-                        ]
-                    }
-                ]
-            },
-            {
-                label: "प्राइमरी स्कूल वाला बगीचा",
-                location: "hurahuri",
-                plots: [
-                    {
-                        label: "518",
-                        number: "518",
-                        totalArea: 0.021000,
-                        gataCode: "518मि0",
-                        uniqueCode: "2032500518200312",
-                        year: "1383फ0",
-                        hissedars: [
-                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "dhananjay" },
-                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.010500, owner: "ranjan" }
                         ]
                     }
                 ]
@@ -1729,7 +1857,25 @@
                 label: "गांव में मोती मौर्य के घर वाला बगीचा",
                 location: "hurahuri",
                 plots: [
-                    { label: "1073", number: "1073", totalArea: null, hissedars: [] }
+                    {
+                        label: "1073",
+                        number: "1073",
+                        totalArea: 0.008000,
+                        gataCode: "1073",
+                        uniqueCode: "खाता सं0 00541",
+                        year: "1426-1431फ0",
+                        estimatedShare: true,
+                        hissedars: hissedars1073
+                    },
+                    {
+                        label: "1077 कोट बांस का",
+                        number: "1077",
+                        totalArea: 0.035000,
+                        gataCode: "1077सं0",
+                        uniqueCode: "1383फ01077सं0 (2032501077200212)",
+                        year: "1383फ0",
+                        hissedars: hissedars1077
+                    }
                 ]
             },
             {
@@ -1737,22 +1883,13 @@
                 location: "hurahuri",
                 plots: [
                     {
-                        label: "801",
+                        label: "801 रम्भा के घर के सामने",
                         number: "801",
                         totalArea: 0.051000,
                         gataCode: "801मि0",
-                        uniqueCode: "2032500801200212",
+                        uniqueCode: "1383फ0801मि0 (2032500801200212)",
                         year: "1383फ0",
                         hissedars: hissedars801
-                    },
-                    {
-                        label: "1077 कोट बांस का",
-                        number: "1077",
-                        totalArea: 0.035000,
-                        gataCode: "1077सं0",
-                        uniqueCode: "2032501077200212",
-                        year: "1383फ0",
-                        hissedars: hissedars1077
                     }
                 ]
             },
@@ -1765,7 +1902,7 @@
                         number: "411",
                         totalArea: 0.002000,
                         gataCode: "411मि0",
-                        uniqueCode: "2032500411200312",
+                        uniqueCode: "1383फ0411मि0 (2032500411200312)",
                         year: "1383फ0",
                         hissedars: [
                             { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001000, owner: "dhananjay" },
@@ -1785,9 +1922,10 @@
                         gataCode: "269",
                         uniqueCode: "खाता सं0 00541",
                         year: "1426-1431फ0",
+                        estimatedShare: true,
                         hissedars: hissedars269,
                         orders: [
-                            "1) 1430 फसली - आदेशानुसार नायब तहसीलदार पेसारा वाद सं0 T2017143658056 दिनांक 30-06-2023 को आदेश हुआ कि ग्राम हुरहुरी परगना व तहसील केराकत जिला जौनपुर के खतौनी वर्ष 1426 लगायत 1431 फसली के खाता संख्या 00541 में अंकित गाटा संख्या 620मि/0.109, 617सं0/0.034 हे0 भू0 राजस्व 60 ख से बिक्रेतागण अरूणकुमार व अरबिन्दकुमार पुत्रगण फतेहबहादुर, शुभम सिंह पुत्र आनन्द व ज्ञानी देवी पत्नी आनन्द निवासी हुरहुरी हाल पता धरौरा का नाम उनके सम्पूर्ण अंश से खारिज होकर बैनामा दिनांक 31.12.2016 के आधार पर क्रेता इन्दू देवी पत्नी प्रमोद सिंह निवासी हुरहुरी का नाम अन्य खातेदारों के नाम के साथ सहखातेदार बैदार संक्रमणीय भूमिधर दर्ज हो।",
+                            "1) 1430 फसली - आदेशानुसार नायब तहसीलदार पेसारा वाद सं0 T2017143658056 दिनांक 30-06-2023 को आदेश हुआ कि ग्राम हुरहुरी परगना व तहसील केराकत जिला जौनपुर के खतौनी वर्ष 1426 लगायत 1431 फसली के खाता संख्या 00541 में अंकित गाटा संख्या 620मि/0.109, 617सं0/0.034 हे0 भू0 राजस्व 60 ख से बिक्रेतागण अरूणकुमार व अरबिन्दकुमार पुत्रगण फतेहबहादुर शुभम सिंह पुत्र आनन्द व ज्ञानी देवी पत्नी आनन्द निवासी हुरहुरी हाल पता धरौरा का नाम उनके सम्पूर्ण अंश से खारिज होकर बैनामा दिनांक 31.12.2016 के आधार पर क्रेता इन्दू देवी पत्नी प्रमोद सिंह निवासी हुरहुरी परगना व तहसील केराकत जिला जौनपुर का नाम अन्य खातेदारों के नाम के साथ सहखातेदार बैदार संक्रमणीय भूमिधर दर्ज हो। र0 का0",
                             "2) आदेश राजस्व निरीक्षक कस्बा केराकत"
                         ]
                     }
@@ -1797,8 +1935,30 @@
                 label: "रोड पर ढाबे के बगल वाली जमीन (स्थिति स्पष्ट नहीं)",
                 location: "hurahuri",
                 plots: [
-                    { label: "547", number: "547", totalArea: null, hissedars: [] },
-                    { label: "548", number: "548", totalArea: null, hissedars: [] }
+                    {
+                        label: "547",
+                        number: "547",
+                        totalArea: 0.003000,
+                        gataCode: "547मि0",
+                        uniqueCode: "1383फ0547मि0 (2032500547200312)",
+                        year: "1383फ0",
+                        hissedars: [
+                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001500, owner: "dhananjay" },
+                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.001500, owner: "ranjan" }
+                        ]
+                    },
+                    {
+                        label: "548",
+                        number: "548",
+                        totalArea: 0.006000,
+                        gataCode: "548मि0",
+                        uniqueCode: "1383फ0548मि0 (2032500548200312)",
+                        year: "1383फ0",
+                        hissedars: [
+                            { name: "धनन्जय", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003000, owner: "dhananjay" },
+                            { name: "रंजन", father: "सूर्यभान", address: "नि. ग्राम", share: "1/2", area: 0.003000, owner: "ranjan" }
+                        ]
+                    }
                 ]
             },
             {
@@ -1829,8 +1989,10 @@
             let ranjan = 0;
             if (Array.isArray(plot.hissedars)) {
                 plot.hissedars.forEach(h => {
-                    if (h.owner === "dhananjay") dhananjay += (h.area || 0);
-                    if (h.owner === "ranjan") ranjan += (h.area || 0);
+                    const isD = h.owner === "dhananjay" || (h.name && h.name.includes("धनन्जय"));
+                    const isR = h.owner === "ranjan" || (h.name && h.name.includes("रंजन"));
+                    if (isD) dhananjay += (h.area || 0);
+                    if (isR) ranjan += (h.area || 0);
                 });
             }
             return { dhananjay, ranjan, combined: dhananjay + ranjan };
@@ -2050,7 +2212,7 @@
                 if (!match) return;
                 shown++;
 
-                const isOur = h.owner === "dhananjay" || h.owner === "ranjan";
+                const isOur = h.owner === "dhananjay" || h.owner === "ranjan" || (h.name && (h.name.includes("धनन्जय") || h.name.includes("रंजन")));
                 const hu = convertHectare(h.area || 0);
 
                 const row = document.createElement("div");
